@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   QueryClient,
   QueryClientProvider,
@@ -19,6 +19,13 @@ import './styles/globals.css';
 import './styles/layout.css';
 
 const CUSTOM_KEYS_STORAGE_KEY = 'quo-custom-keys';
+const SELECTED_KEY_STORAGE_KEY = 'quo-selected-key';
+
+const ENV_KEYS: { id: string; label: string }[] = [
+  { id: 'key-1', label: 'Key 1' },
+  { id: 'key-2', label: 'Key 2' },
+  { id: 'key-3', label: 'Key 3' },
+];
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -38,32 +45,51 @@ function App() {
   );
 }
 
-const ENV_KEYS: { id: string; label: string }[] = [
-  { id: 'key-1', label: 'Key 1' },
-  { id: 'key-2', label: 'Key 2' },
-  { id: 'key-3', label: 'Key 3' },
-];
+function loadSavedSelection(): KeySelection | null {
+  const saved = localStorage.getItem(SELECTED_KEY_STORAGE_KEY);
+  if (!saved) return null;
+  const envKey = ENV_KEYS.find((k) => k.id === saved);
+  if (envKey) return { type: 'env', id: saved };
+  const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
+  try {
+    const customKeys: Record<string, string> = JSON.parse(stored);
+    if (customKeys[saved]) {
+      return { type: 'custom', key: customKeys[saved] };
+    }
+  } catch {
+    // ignore corrupt storage
+  }
+  return null;
+}
+
+function saveSelection(selection: KeySelection | null) {
+  if (!selection) {
+    localStorage.removeItem(SELECTED_KEY_STORAGE_KEY);
+    return;
+  }
+  if (selection.type === 'env') {
+    localStorage.setItem(SELECTED_KEY_STORAGE_KEY, selection.id);
+  } else if (selection.type === 'custom') {
+    // Custom keys don't have a stable env var id; store under their key value hash
+    localStorage.setItem(SELECTED_KEY_STORAGE_KEY, `custom-${selection.key.slice(-8)}`);
+  }
+}
+
+function clearSelection() {
+  localStorage.removeItem(SELECTED_KEY_STORAGE_KEY);
+  setKeySelection(null);
+}
 
 function AppContent() {
-  const [keySelection, setKeySelectionState] = useState<KeySelection>(null);
+  const [keySelection, setKeySelectionState] = useState<KeySelection | null>(null);
+  const queryClient = useQueryClient();
 
   // Initialize key selection from localStorage and sync with API client
   useEffect(() => {
-    const saved = localStorage.getItem('quo-selected-key');
+    const saved = loadSavedSelection();
     if (saved) {
-      const envKey = ENV_KEYS.find((k) => k.id === saved);
-      if (envKey) {
-        setKeySelectionState({ type: 'env', id: saved });
-        setKeySelection({ type: 'env', id: saved });
-        return;
-      }
-      const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
-      const customKeys: Record<string, string> = JSON.parse(stored);
-      if (customKeys[saved]) {
-        const selection: KeySelection = { type: 'custom', key: customKeys[saved] };
-        setKeySelectionState(selection);
-        setKeySelection(selection);
-      }
+      setKeySelectionState(saved);
+      setKeySelection(saved);
     }
   }, []);
 
@@ -71,126 +97,109 @@ function AppContent() {
     queryKey: ['api-status'],
     queryFn: api.status,
     retry: false,
+    enabled: Boolean(keySelection),
   });
 
-  if (statusQuery.isPending) {
-    return <ConnectionState title="Connecting to local Quo bridge…" />;
-  }
+  // When key selection changes, sync with API client and refetch status
+  useEffect(() => {
+    if (keySelection) {
+      setKeySelection(keySelection);
+      void statusQuery.refetch();
+    }
+  }, [keySelection, statusQuery.refetch]);
 
-  if (statusQuery.isError) {
+  // Not signed in — show key selector to sign in
+  if (!keySelection) {
     return (
-      <ConnectionState
-        title="Local app server is unavailable"
-        detail={statusQuery.error.message}
-        action={<button onClick={() => void statusQuery.refetch()}>Retry</button>}
-      />
+      <main className="connection-state">
+        <section>
+          <h1>Connect your Quo workspace</h1>
+          <p>Select or add a Quo API key to sign in.</p>
+          <KeyManager
+            initialSelection={null}
+            onChange={(selection) => {
+              if (!selection) return;
+              setKeySelectionState(selection);
+              saveSelection(selection);
+            }}
+          />
+        </section>
+      </main>
     );
   }
 
-  if (!statusQuery.data.configured) {
+  if (statusQuery.isPending) {
+    return <ConnectionState title="Connecting to Quo workspace…" />;
+  }
+
+  if (statusQuery.isError || !statusQuery.data?.configured) {
     return (
-      <ConnectionState
-        title="Connect your Quo workspace"
-        detail={statusQuery.data.configurationError
-          ?? 'Select or add a Quo API key to connect your workspace.'}
-        action={
+      <main className="connection-state">
+        <section>
+          <h1>Key not configured</h1>
+          <p>
+            {statusQuery.data?.configurationError ??
+            'The selected key is not configured on this deployment.'}
+          </p>
           <KeyManager
             initialSelection={keySelection}
             onChange={(selection) => {
+              if (!selection) return;
               setKeySelectionState(selection);
-              setKeySelection(selection);
+              saveSelection(selection);
               void statusQuery.refetch();
             }}
           />
-        }
-      />
+          <button
+            type="button"
+            onClick={() => {
+              clearSelection();
+              setKeySelectionState(null);
+              queryClient.clear();
+            }}
+            className="connection-state__signout"
+          >
+            Choose a different key
+          </button>
+        </section>
+      </main>
     );
   }
 
+  // Signed in — show messaging app with key selector in toolbar
   return (
-    <div>
-      <KeyManager
-        initialSelection={keySelection}
-        onChange={(selection) => {
-          setKeySelectionState(selection);
-          setKeySelection(selection);
-          void statusQuery.refetch();
-        }}
-      />
-      <MessagingApp onCheckSignedOut={async () => (
-        (await statusQuery.refetch()).data?.configured === false
-      )} />
-    </div>
-  );
-}
-
-function QuoKeySetup({
-  onCheckConnection,
-}: {
-  onCheckConnection: () => Promise<boolean>;
-}) {
-  const [apiKey, setApiKey] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setError(null);
-    setSaving(true);
-
-    try {
-      await api.configure(apiKey);
-      setApiKey('');
-      setSaved(true);
-
-      for (let attempt = 0; attempt < 20; attempt += 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 500));
-        if (await onCheckConnection()) return;
-      }
-
-      setError('The key was saved, but the local server did not reconnect. Restart it and reload this page.');
-    } catch (saveError) {
-      setError(saveError instanceof Error ? saveError.message : 'Could not save the key locally.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <form className="setup-instructions" onSubmit={(event) => void handleSubmit(event)}>
-      <label htmlFor="quo-api-key">Quo API key</label>
-      <input
-        id="quo-api-key"
-        type="password"
-        value={apiKey}
-        onChange={(event) => setApiKey(event.target.value)}
-        autoComplete="off"
-        autoCapitalize="none"
-        spellCheck={false}
-        required
-      />
-      <p>
-        The key is sent only to this computer&apos;s local server, saved in
-        <code> .env.local </code>
-        with owner-only permissions, and used by the server for Quo requests.
-        It is not stored in browser storage.
-      </p>
-      {error && <p className="setup-error" role="alert">{error}</p>}
-      {saved && !error && (
-        <p role="status">Key saved. Waiting for the local server to reconnect&hellip;</p>
-      )}
-      <button type="submit" disabled={saving || !apiKey.trim()}>
-        {saving ? 'Connecting…' : 'Connect'}
-      </button>
-    </form>
+    <MessagingApp
+      keySelection={keySelection}
+      onChangeKey={(selection) => {
+        if (!selection) {
+          clearSelection();
+          setKeySelectionState(null);
+          queryClient.clear();
+          return;
+        }
+        setKeySelectionState(selection);
+        saveSelection(selection);
+        // Refetch all data with the new key
+        void statusQuery.refetch();
+        queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'api-status' });
+      }}
+      onSignOut={() => {
+        clearSelection();
+        setKeySelectionState(null);
+        queryClient.clear();
+      }}
+    />
   );
 }
 
 function MessagingApp({
-  onCheckSignedOut,
+  keySelection,
+  onChangeKey,
+  onSignOut,
 }: {
-  onCheckSignedOut: () => Promise<boolean>;
+  keySelection: KeySelection | null;
+  onChangeKey: (selection: KeySelection | null) => void;
+  onSignOut: () => void;
 }) {
   const queryClient = useQueryClient();
   const {
@@ -294,16 +303,7 @@ function MessagingApp({
     setSignOutError(null);
     try {
       await api.signout();
-      for (let attempt = 0; attempt < 20; attempt += 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 500));
-        if (await onCheckSignedOut()) {
-          queryClient.removeQueries({
-            predicate: (query) => query.queryKey[0] !== 'api-status',
-          });
-          return;
-        }
-      }
-      throw new Error('The key was removed, but the local server did not restart. Restart it and reload this page.');
+      onSignOut();
     } catch (error) {
       setSignOutError(error instanceof Error ? error.message : 'Could not sign out.');
     } finally {
@@ -342,23 +342,79 @@ function MessagingApp({
     void refetchConversations();
   };
 
+  const keyLabel = keySelection?.type === 'env'
+    ? keySelection.id.replace('key-', 'Key ')
+    : keySelection?.type === 'custom'
+      ? `Custom ·…${keySelection.key.slice(-4)}`
+      : 'No key';
+
   return (
     <div className="messaging-app-shell">
       <header className="messaging-toolbar">
+        <div className="messaging-toolbar__key">
+          <label htmlFor="active-key-select">Active key</label>
+          <select
+            id="active-key-select"
+            value={keySelection?.type === 'env' ? keySelection.id : keySelection?.type === 'custom' ? `custom-${keySelection.key.slice(-8)}` : ''}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (!val) {
+                onChangeKey(null);
+                return;
+              }
+              if (val.startsWith('key-')) {
+                onChangeKey({ type: 'env', id: val });
+                return;
+              }
+              // Custom key — look up by suffix
+              const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
+              try {
+                const customKeys: Record<string, string> = JSON.parse(stored);
+                const match = Object.entries(customKeys).find(
+                  ([, k]) => `custom-${k.slice(-8)}` === val,
+                );
+                if (match) {
+                  onChangeKey({ type: 'custom', key: match[1] });
+                }
+              } catch {
+                // ignore
+              }
+            }}
+          >
+            <option value="">Select a key…</option>
+            {ENV_KEYS.map((k) => (
+              <option key={k.id} value={k.id}>
+                {k.label} (configured)
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => void onSignOut()}
+            disabled={signingOut}
+            className="messaging-toolbar__signout"
+          >
+            {signingOut ? 'Signing out…' : 'Sign out'}
+          </button>
+        </div>
         {signOutError && (
           <span className="messaging-toolbar-error" role="alert">{signOutError}</span>
         )}
-        <button
-          type="button"
-          className="messaging-toolbar-signout"
-          onClick={() => void handleSignOut()}
-          disabled={signingOut}
-        >
-          {signingOut ? 'Signing out…' : 'Sign out'}
-        </button>
       </header>
       <div className={`messaging-layout ${mobileDetail ? 'mobile-detail' : ''}`}>
         <aside className="sidebar">
+          <div className="sidebar__key-manager">
+            <KeyManager
+              initialSelection={keySelection}
+              onChange={(selection) => {
+                if (!selection) {
+                  onChangeKey(null);
+                  return;
+                }
+                onChangeKey(selection);
+              }}
+            />
+          </div>
           <PhoneNumberSwitcher
             phoneNumbers={phoneNumbers}
             selectedId={selectedNumberId}

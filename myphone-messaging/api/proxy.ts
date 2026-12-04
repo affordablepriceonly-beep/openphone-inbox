@@ -16,6 +16,7 @@ export default async function handler(req, res) {
   const selectedKeyId = (req.headers['x-selected-key-id'] as string) || '';
   const customKey = (req.headers['x-quo-api-key'] as string) || '';
 
+  // Resolve the API key from: custom header > selected env key > default env key
   let apiKey: string | null = null;
   let keySource: string | null = null;
 
@@ -27,8 +28,13 @@ export default async function handler(req, res) {
     apiKey = process.env[envVarName] || null;
     keySource = selectedKeyId;
   } else {
-    apiKey = process.env.QUO_API_KEY || null;
-    keySource = 'default';
+    apiKey =
+      process.env.QUO_API_KEY ||
+      process.env.QUO_API_KEY_1 ||
+      process.env.QUO_API_KEY_2 ||
+      process.env.QUO_API_KEY_3 ||
+      null;
+    keySource = apiKey ? 'default' : null;
   }
 
   // GET /api/status — report configuration state
