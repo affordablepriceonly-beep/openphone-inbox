@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   QueryClient,
   QueryClientProvider,
@@ -179,6 +179,8 @@ function AppContent() {
           queryClient.clear();
           return;
         }
+        // Sync module-level API client key selection
+        setKeySelection(selection);
         setKeySelectionState(selection);
         saveSelection(selection);
         // Refetch all data with the new key
@@ -218,14 +220,33 @@ function MessagingApp({
   const [createdMessage, setCreatedMessage] = useState<Message | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const selectedPhoneNumber = phoneNumbers.find(
     (phoneNumber) => phoneNumber.id === selectedNumberId,
   ) ?? null;
+
+  // Reset conversation state when the active key changes
+  const prevKeyId = useRef<string | null>(null);
+  useEffect(() => {
+    const currentKeyId = keySelection?.type === 'env' ? keySelection.id : keySelection?.type === 'custom' ? `custom-${keySelection.key.slice(-8)}` : null;
+    if (prevKeyId.current !== null && prevKeyId.current !== currentKeyId) {
+      // Key changed — reset conversation state and mark refreshing
+      setSelectedNumberId(null);
+      setSelectedConversationId(null);
+      setCreatedConversation(null);
+      setCreatedMessage(null);
+      setIsComposing(false);
+      setMobileDetail(false);
+      setRefreshing(true);
+    }
+    prevKeyId.current = currentKeyId;
+  }, [keySelection]);
 
   // Default-select the first phone number once loaded
   useEffect(() => {
     if (!selectedNumberId && phoneNumbers.length) {
       setSelectedNumberId(phoneNumbers[0].id);
+      setRefreshing(false);
     }
   }, [phoneNumbers, selectedNumberId]);
 
@@ -402,6 +423,9 @@ function MessagingApp({
             <span className="key-selector__active-badge">
               Active: {keySelection.type === 'env' ? keySelection.id.replace('key-', 'Key ') : `Custom ·…${keySelection.key.slice(-4)}`}
             </span>
+          )}
+          {refreshing && (
+            <span className="key-selector__refreshing">Loading…</span>
           )}
           <button
             type="button"
