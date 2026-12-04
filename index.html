@@ -12,30 +12,40 @@
   <body>
     <a href="#message-scroll" class="skip-link">Skip to messages</a>
     <main class="app-shell" role="main">
+      <!-- Left Rail - Collapsible Navigation -->
       <nav class="rail" aria-label="Main navigation" role="navigation">
+        <button class="rail-toggle" aria-label="Collapse navigation" aria-expanded="true" title="Collapse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
         <a class="brand-mark" href="#" aria-label="OpenPhone home">o<span>.</span></a>
         <div class="rail-group">
           <button class="rail-button is-active" aria-label="Inbox" title="Inbox">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M4 13h4l1.5 2h5L16 13h4"/></svg>
+            <span class="rail-label">Inbox</span>
           </button>
           <button class="rail-button" aria-label="Contacts" title="Contacts">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19zM16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.8 4.8 0 0 1 3.5 4.6V19"/></svg>
+            <span class="rail-label">Contacts</span>
           </button>
           <button class="rail-button" aria-label="Calls" title="Calls">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.5 8.3 9.7a14 14 0 0 0 6 6l2.2-1.7 3.7 2.8-.8 3.4a1.7 1.7 0 0 1-1.9 1.3A18.2 18.2 0 0 1 2.5 6.5a1.7 1.7 0 0 1 1.3-1.9z"/></svg>
+            <span class="rail-label">Calls</span>
           </button>
           <button class="rail-button" aria-label="Tasks" title="Tasks">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/><path d="M20 12v7H4V5h10"/></svg>
+            <span class="rail-label">Tasks</span>
           </button>
         </div>
         <div class="rail-bottom">
           <button class="rail-button" aria-label="Settings" title="Settings">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1-.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z"/></svg>
+            <span class="rail-label">Settings</span>
           </button>
           <button class="profile-avatar" aria-label="Account: Alex Morgan">AM</button>
         </div>
       </nav>
 
+      <!-- Inbox Panel - Conversation List -->
       <aside class="inbox-panel" aria-label="Inbox conversations" role="complementary">
         <header class="inbox-heading">
           <div>
@@ -57,13 +67,13 @@
           <kbd>⌘ K</kbd>
         </label>
         <div class="inbox-tabs" role="tablist" aria-label="Conversation status">
-          <button class="tab is-selected" role="tab" aria-selected="true" id="tab-open" aria-controls="panel-open">Open <span>12</span></button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-done" aria-controls="panel-done">Done</button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-all" aria-controls="panel-all">All</button>
+          <button class="tab is-selected" role="tab" aria-selected="true" id="tab-open" aria-controls="panel-open" data-tab="open">Open <span>12</span></button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-done" aria-controls="panel-done" data-tab="done">Done</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-all" aria-controls="panel-all" data-tab="all">All</button>
         </div>
 
         <section class="conversation-list" id="conversation-list" aria-label="Conversations" role="listbox">
-          <button class="conversation-card is-current" data-name="Olivia Chen" data-number="+1 (415) 555-0182" role="option" aria-selected="true">
+          <button class="conversation-card is-current" data-name="Olivia Chen" data-number="+1 (415) 555-0182" data-status="open" data-avatar="avatar-lilac" data-initials="OC" role="option" aria-selected="true">
             <span class="contact-avatar avatar-lilac" aria-hidden="true">OC</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Olivia Chen</strong><time>10:42 AM</time></span>
@@ -71,7 +81,7 @@
               <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span><span class="unread-dot" aria-label="Unread message"></span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Marcus Reed" data-number="+1 (212) 555-0134" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Marcus Reed" data-number="+1 (212) 555-0134" data-status="open" data-avatar="avatar-peach" data-initials="MR" role="option" aria-selected="false">
             <span class="contact-avatar avatar-peach" aria-hidden="true">MR</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Marcus Reed</strong><time>9:18 AM</time></span>
@@ -79,7 +89,7 @@
               <span class="conversation-bottom"><span class="number-label">Sales · (212) 555-0198</span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Harbor & Pine" data-number="+1 (206) 555-0141" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Harbor & Pine" data-number="+1 (206) 555-0141" data-status="done" data-avatar="avatar-mint" data-initials="HP" role="option" aria-selected="false">
             <span class="contact-avatar avatar-mint" aria-hidden="true">HP</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Harbor &amp; Pine</strong><time>Yesterday</time></span>
@@ -87,7 +97,7 @@
               <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Nina Patel" data-number="+1 (650) 555-0127" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Nina Patel" data-number="+1 (650) 555-0127" data-status="open" data-avatar="avatar-blue" data-initials="NP" role="option" aria-selected="false">
             <span class="contact-avatar avatar-blue" aria-hidden="true">NP</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Nina Patel</strong><time>Yesterday</time></span>
@@ -95,7 +105,7 @@
               <span class="conversation-bottom"><span class="number-label">Support · (650) 555-0106</span><span class="unread-count">2</span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Elliot James" data-number="+1 (323) 555-0173" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Elliot James" data-number="+1 (323) 555-0173" data-status="done" data-avatar="avatar-yellow" data-initials="EJ" role="option" aria-selected="false">
             <span class="contact-avatar avatar-yellow" aria-hidden="true">EJ</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Elliot James</strong><time>Tue</time></span>
@@ -103,7 +113,7 @@
               <span class="conversation-bottom"><span class="number-label">Sales · (212) 555-0198</span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Sofia Alvarez" data-number="+1 (310) 555-0192" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Sofia Alvarez" data-number="+1 (310) 555-0192" data-status="open" data-avatar="avatar-rose" data-initials="SA" role="option" aria-selected="false">
             <span class="contact-avatar avatar-rose" aria-hidden="true">SA</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Sofia Alvarez</strong><time>Mon</time></span>
@@ -111,7 +121,7 @@
               <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span></span>
             </span>
           </button>
-          <button class="conversation-card" data-name="Theo & Co." data-number="+1 (503) 555-0166" role="option" aria-selected="false">
+          <button class="conversation-card" data-name="Theo & Co." data-number="+1 (503) 555-0166" data-status="done" data-avatar="avatar-slate" data-initials="TC" role="option" aria-selected="false">
             <span class="contact-avatar avatar-slate" aria-hidden="true">TC</span>
             <span class="conversation-copy">
               <span class="conversation-top"><strong>Theo &amp; Co.</strong><time>Mon</time></span>
@@ -127,8 +137,12 @@
         </footer>
       </aside>
 
+      <!-- Thread Panel - Messages -->
       <section class="thread-panel" aria-label="Message thread" role="region">
         <header class="thread-header">
+          <button class="header-action mobile-menu" aria-label="Open conversations" title="Conversations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
           <div class="thread-person">
             <span class="contact-avatar avatar-lilac" aria-hidden="true">OC</span>
             <div>
@@ -143,7 +157,7 @@
             <button class="header-action" aria-label="Search in conversation" title="Search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
             </button>
-            <button class="header-action details-toggle" aria-label="Contact details" title="Contact details" aria-expanded="false" aria-controls="details-panel">
+            <button class="header-action details-toggle" aria-label="Contact details" title="Contact details" aria-expanded="false" aria-controls="details-drawer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1.3A5.7 5.7 0 0 1 10.7 13h2.6a5.7 5.7 0 0 1 5.7 5.7V20z"/></svg>
             </button>
             <span class="header-divider" aria-hidden="true"></span>
@@ -195,33 +209,42 @@
         </form>
       </section>
 
-      <aside class="details-panel" aria-label="Contact details" id="details-panel">
-        <div class="details-heading"><h2>Contact</h2><button class="more-button" aria-label="Contact options">•••</button></div>
-        <div class="contact-profile">
-          <span class="contact-avatar avatar-lilac profile-avatar-large">OC</span>
-          <h3>Olivia Chen</h3>
-          <p>Customer since Aug 2024</p>
-          <div class="profile-actions">
-            <button aria-label="Call contact"><span>☎</span>Call</button>
-            <button aria-label="Add note"><span>＋</span>Note</button>
+      <!-- Details Drawer - Slide-over from right -->
+      <aside class="details-drawer" aria-label="Contact details" id="details-drawer" role="dialog" aria-modal="true">
+        <div class="details-drawer-header">
+          <h2>Contact</h2>
+          <button class="details-close" aria-label="Close contact details">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="details-drawer-content">
+          <div class="contact-profile">
+            <span class="contact-avatar avatar-lilac profile-avatar-large">OC</span>
+            <h3>Olivia Chen</h3>
+            <p>Customer since Aug 2024</p>
+            <div class="profile-actions">
+              <button aria-label="Call contact"><span>☎</span>Call</button>
+              <button aria-label="Add note"><span>＋</span>Note</button>
+            </div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-title"><h3>Contact details</h3><button aria-label="Edit contact">Edit</button></div>
+            <div class="detail-item"><span class="detail-label">Phone</span><span>+1 (415) 555-0182</span></div>
+            <div class="detail-item"><span class="detail-label">Email</span><span>olivia.chen@email.com</span></div>
+            <div class="detail-item"><span class="detail-label">Company</span><span>Fieldwork Design</span></div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-title"><h3>Recent activity</h3><button aria-label="View all activity">View all</button></div>
+            <div class="activity-item"><span class="activity-icon call-icon">↗</span><span><strong>Outgoing call</strong><small>Oct 28 · 4 min 12 sec</small></span></div>
+            <div class="activity-item"><span class="activity-icon note-icon">▤</span><span><strong>Note added</strong><small>Oct 24 · Project kickoff</small></span></div>
+          </div>
+          <div class="detail-section tags-section">
+            <div class="detail-title"><h3>Tags</h3><button aria-label="Add tag">＋</button></div>
+            <div class="tag-list"><span class="tag tag-violet">Client</span><span class="tag tag-green">Active</span><span class="tag tag-add">+ Add tag</span></div>
           </div>
         </div>
-        <div class="detail-section">
-          <div class="detail-title"><h3>Contact details</h3><button aria-label="Edit contact">Edit</button></div>
-          <div class="detail-item"><span class="detail-label">Phone</span><span>+1 (415) 555-0182</span></div>
-          <div class="detail-item"><span class="detail-label">Email</span><span>olivia.chen@email.com</span></div>
-          <div class="detail-item"><span class="detail-label">Company</span><span>Fieldwork Design</span></div>
-        </div>
-        <div class="detail-section">
-          <div class="detail-title"><h3>Recent activity</h3><button aria-label="View all activity">View all</button></div>
-          <div class="activity-item"><span class="activity-icon call-icon">↗</span><span><strong>Outgoing call</strong><small>Oct 28 · 4 min 12 sec</small></span></div>
-          <div class="activity-item"><span class="activity-icon note-icon">▤</span><span><strong>Note added</strong><small>Oct 24 · Project kickoff</small></span></div>
-        </div>
-        <div class="detail-section tags-section">
-          <div class="detail-title"><h3>Tags</h3><button aria-label="Add tag">＋</button></div>
-          <div class="tag-list"><span class="tag tag-violet">Client</span><span class="tag tag-green">Active</span><span class="tag tag-add">+ Add tag</span></div>
-        </div>
       </aside>
+      <div class="details-backdrop" aria-hidden="true"></div>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>

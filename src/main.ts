@@ -44,8 +44,21 @@ const toast = document.querySelector<HTMLDivElement>('#toast');
 const conversationSearch = document.querySelector<HTMLInputElement>('#conversation-search');
 const conversationList = document.querySelector<HTMLDivElement>('#conversation-list');
 const tabButtons = document.querySelectorAll<HTMLButtonElement>('.tab');
+const mobileMenu = document.querySelector<HTMLButtonElement>('.mobile-menu');
+const inboxPanel = document.querySelector<HTMLDivElement>('.inbox-panel');
+const detailsToggle = document.querySelector<HTMLButtonElement>('.details-toggle');
+const detailsDrawer = document.querySelector<HTMLDivElement>('.details-drawer');
+const detailsClose = document.querySelector<HTMLButtonElement>('.details-close');
+const detailsBackdrop = document.querySelector<HTMLDivElement>('.details-backdrop');
+const railToggle = document.querySelector<HTMLButtonElement>('.rail-toggle');
+const rail = document.querySelector<HTMLNavElement>('.rail');
+const threadContactName = document.querySelector<HTMLHeadingElement>('#thread-contact-name');
+const threadContactNumber = document.querySelector<HTMLParagraphElement>('#thread-contact-number');
+const threadContactAvatar = document.querySelector<HTMLSpanElement>('.thread-person .contact-avatar');
+const threadContext = document.querySelector<HTMLDivElement>('.thread-context');
+const sendingNumberButton = document.querySelector<HTMLButtonElement>('#sending-number');
 
-if (!scrollElement || !messageList || !jumpButton || !composer || !messageInput || !sendButton || !characterCount || !toast || !conversationSearch || !conversationList) {
+if (!scrollElement || !messageList || !jumpButton || !composer || !messageInput || !sendButton || !characterCount || !toast || !conversationSearch || !conversationList || !mobileMenu || !inboxPanel || !detailsToggle || !detailsDrawer || !detailsClose || !detailsBackdrop || !railToggle || !rail || !threadContactName || !threadContactNumber || !threadContactAvatar || !threadContext || !sendingNumberButton) {
   throw new Error('Required DOM elements not found');
 }
 
@@ -56,6 +69,28 @@ olderStatus.hidden = true;
 olderStatus.setAttribute('aria-live', 'polite');
 olderStatus.setAttribute('aria-atomic', 'true');
 
+interface Conversation {
+  name: string;
+  number: string;
+  status: 'open' | 'done';
+  avatar: string;
+  initials: string;
+  preview: string;
+  time: string;
+  unread?: number;
+  sendingNumber: string;
+}
+
+const conversations: Conversation[] = [
+  { name: 'Olivia Chen', number: '+1 (415) 555-0182', status: 'open', avatar: 'avatar-lilac', initials: 'OC', preview: 'That works perfectly, thank you!', time: '10:42 AM', unread: 1, sendingNumber: 'Studio · (415) 555-0100' },
+  { name: 'Marcus Reed', number: '+1 (212) 555-0134', status: 'open', avatar: 'avatar-peach', initials: 'MR', preview: 'Could you send over the updated quote?', time: '9:18 AM', sendingNumber: 'Sales · (212) 555-0198' },
+  { name: 'Harbor & Pine', number: '+1 (206) 555-0141', status: 'done', avatar: 'avatar-mint', initials: 'HP', preview: "You: We'll have the first draft ready...", time: 'Yesterday', sendingNumber: 'Studio · (415) 555-0100' },
+  { name: 'Nina Patel', number: '+1 (650) 555-0127', status: 'open', avatar: 'avatar-blue', initials: 'NP', preview: "Thanks! I'll check with the team.", time: 'Yesterday', unread: 2, sendingNumber: 'Support · (650) 555-0106' },
+  { name: 'Elliot James', number: '+1 (323) 555-0173', status: 'done', avatar: 'avatar-yellow', initials: 'EJ', preview: 'Are we still on for Thursday?', time: 'Tue', sendingNumber: 'Sales · (212) 555-0198' },
+  { name: 'Sofia Alvarez', number: '+1 (310) 555-0192', status: 'open', avatar: 'avatar-rose', initials: 'SA', preview: 'Photo attached', time: 'Mon', sendingNumber: 'Studio · (415) 555-0100' },
+  { name: 'Theo & Co.', number: '+1 (503) 555-0166', status: 'done', avatar: 'avatar-slate', initials: 'TC', preview: 'You: Absolutely, I\'ll take care of it.', time: 'Mon', sendingNumber: 'Support · (650) 555-0106' },
+];
+
 let messages: Message[] = [];
 let loadingOlder = false;
 let hasOlder = true;
@@ -65,6 +100,8 @@ let scrollRaf: number | null = null;
 let isAtBottom = true;
 let pullToRefreshActive = false;
 let pullStartY = 0;
+let currentTab = 'open';
+let selectedConversation: Conversation | null = conversations[0];
 const measuredHeights = new Map<string, number>();
 const observedRows = new ResizeObserver((entries) => {
   let changed = false;
@@ -78,6 +115,64 @@ const observedRows = new ResizeObserver((entries) => {
   }
   if (changed) queueRender();
 });
+
+function filterConversations(): void {
+  const cards = conversationList.querySelectorAll<HTMLButtonElement>('.conversation-card');
+  cards.forEach((card) => {
+    const status = card.dataset.status;
+    const matches = currentTab === 'all' || status === currentTab;
+    card.hidden = !matches;
+    card.setAttribute('aria-hidden', String(!matches));
+  });
+}
+
+function selectConversation(conversation: Conversation): void {
+  selectedConversation = conversation;
+  
+  // Update conversation list selection
+  const cards = conversationList.querySelectorAll<HTMLButtonElement>('.conversation-card');
+  cards.forEach((c) => {
+    c.classList.remove('is-current');
+    c.setAttribute('aria-selected', 'false');
+  });
+  const selectedCard = conversationList.querySelector<HTMLButtonElement>(`[data-name="${conversation.name}"]`);
+  selectedCard?.classList.add('is-current');
+  selectedCard?.setAttribute('aria-selected', 'true');
+
+  // Update thread panel
+  threadContactName.textContent = conversation.name;
+  threadContactNumber.textContent = `${conversation.number} · ${conversation.sendingNumber}`;
+  threadContactAvatar.className = `contact-avatar ${conversation.avatar}`;
+  threadContactAvatar.textContent = conversation.initials;
+  threadContext.innerHTML = `<span class="context-icon">✦</span><span>Conversation with <strong>${conversation.name}</strong></span><span class="context-spacer"></span><span class="context-number">via ${conversation.sendingNumber}</span>`;
+
+  // Update composer sending number
+  if (sendingNumberButton) {
+    sendingNumberButton.innerHTML = `${conversation.sendingNumber} <span aria-hidden="true">⌄</span>`;
+  }
+
+  // Reset messages and reload
+  messages = [];
+  invalidateOffsetsCache();
+  initialize();
+
+  // Close inbox on mobile
+  inboxPanel.classList.remove('is-open');
+}
+
+function updateTabCounts(): void {
+  const openCount = conversations.filter(c => c.status === 'open').length;
+  const doneCount = conversations.filter(c => c.status === 'done').length;
+  const allCount = conversations.length;
+  
+  const openTab = document.querySelector<HTMLButtonElement>('#tab-open');
+  const doneTab = document.querySelector<HTMLButtonElement>('#tab-done');
+  const allTab = document.querySelector<HTMLButtonElement>('#tab-all');
+  
+  openTab?.querySelector('span')?.textContent = String(openCount);
+  doneTab?.querySelector('span')?.textContent = String(doneCount);
+  allTab?.querySelector('span')?.textContent = String(allCount);
+}
 
 function messageAt(index: number): Message {
   const outgoing = index % 4 === 1 || index % 4 === 2;
@@ -478,6 +573,109 @@ async function initialize(): Promise<void> {
   messageInput.focus();
 }
 
+function setupEventListeners(): void {
+  // Tab filtering
+  for (const tab of tabButtons) {
+    tab.addEventListener('click', () => {
+      document.querySelector('.tab.is-selected')?.classList.remove('is-selected');
+      document.querySelectorAll('.tab').forEach((item) => item.setAttribute('aria-selected', 'false'));
+      tab.classList.add('is-selected');
+      tab.setAttribute('aria-selected', 'true');
+      currentTab = tab.dataset.tab ?? 'open';
+      filterConversations();
+    });
+    tab.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const tabs = Array.from(tabButtons);
+        const currentIndex = tabs.indexOf(tab);
+        let nextIndex = currentIndex + (e.key === 'ArrowRight' ? 1 : -1);
+        if (nextIndex >= tabs.length) nextIndex = 0;
+        if (nextIndex < 0) nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        tabs[nextIndex].click();
+      }
+    });
+  }
+
+  // Conversation selection
+  conversationList.querySelectorAll<HTMLButtonElement>('.conversation-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const name = card.dataset.name;
+      const conversation = conversations.find(c => c.name === name);
+      if (conversation) selectConversation(conversation);
+    });
+  });
+
+  // Mobile menu
+  mobileMenu?.addEventListener('click', () => {
+    inboxPanel.classList.add('is-open');
+  });
+
+  // Details drawer toggle
+  function openDetailsDrawer(): void {
+    detailsDrawer.classList.add('is-open');
+    detailsBackdrop.classList.add('is-open');
+    detailsToggle.setAttribute('aria-expanded', 'true');
+    showToast('Contact details shown');
+  }
+  function closeDetailsDrawer(): void {
+    detailsDrawer.classList.remove('is-open');
+    detailsBackdrop.classList.remove('is-open');
+    detailsToggle.setAttribute('aria-expanded', 'false');
+    showToast('Contact details hidden');
+  }
+
+  detailsToggle?.addEventListener('click', () => {
+    const isOpen = detailsDrawer.classList.contains('is-open');
+    if (isOpen) closeDetailsDrawer();
+    else openDetailsDrawer();
+  });
+
+  detailsClose?.addEventListener('click', closeDetailsDrawer);
+  detailsBackdrop?.addEventListener('click', closeDetailsDrawer);
+
+  // Rail toggle
+  railToggle?.addEventListener('click', () => {
+    const isCollapsed = rail.classList.toggle('is-collapsed');
+    railToggle.setAttribute('aria-expanded', String(!isCollapsed));
+    railToggle.setAttribute('aria-label', isCollapsed ? 'Expand navigation' : 'Collapse navigation');
+  });
+
+  // Search
+  conversationSearch.addEventListener('input', (event: Event) => {
+    const target = event.target as HTMLInputElement;
+    const query = target.value.trim().toLowerCase();
+    for (const conversation of conversationList.querySelectorAll<HTMLButtonElement>('.conversation-card')) {
+      const haystack = `${conversation.dataset.name} ${conversation.dataset.number} ${conversation.textContent}`.toLowerCase();
+      const matches = haystack.includes(query);
+      conversation.hidden = !matches;
+      conversation.setAttribute('aria-hidden', String(!matches));
+    }
+  });
+
+  // Keyboard shortcut: Cmd/Ctrl+K for search
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      conversationSearch.focus();
+    }
+  });
+
+  // Close inbox when clicking outside on mobile
+  document.addEventListener('click', (e: MouseEvent) => {
+    if (window.innerWidth <= 900 && inboxPanel.classList.contains('is-open')) {
+      const target = e.target as Node;
+      if (!inboxPanel.contains(target) && !mobileMenu?.contains(target)) {
+        inboxPanel.classList.remove('is-open');
+      }
+    }
+  });
+}
+
+// Initialize everything
+updateTabCounts();
+setupEventListeners();
 initialize().catch((error) => {
   showToast('Couldn\'t load this conversation.');
   console.error('Failed to initialize conversation', error);
