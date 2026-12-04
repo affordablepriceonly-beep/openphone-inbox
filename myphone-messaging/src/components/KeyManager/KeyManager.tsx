@@ -106,7 +106,7 @@ export function KeyManager({
 
   return (
     <div className="key-manager">
-      <h3>Quo API Keys</h3>
+      <h3>Dragon Phone API Keys</h3>
 
       <div className="key-manager__select">
         <label>Active key</label>
@@ -151,7 +151,7 @@ export function KeyManager({
             <input
               id="key-value"
               type="password"
-              placeholder="Quo API key"
+              placeholder="Dragon Phone API key"
               value={newKeyValue}
               onChange={(e) => setNewKeyValue(e.target.value)}
               maxLength={4096}

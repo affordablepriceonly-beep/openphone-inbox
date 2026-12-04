@@ -33,7 +33,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
       : phone ? resolveName(phone) : 'Conversation');
   const detail = participants.length > 1
     ? `${participants.length} participants`
-    : phone || 'Quo conversation';
+    : phone || 'Dragon Phone conversation';
 
   return (
     <header className="conversation-header" role="banner">

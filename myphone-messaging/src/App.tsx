@@ -113,8 +113,8 @@ function AppContent() {
     return (
       <main className="connection-state">
         <section>
-          <h1>Connect your Quo workspace</h1>
-          <p>Select or add a Quo API key to sign in.</p>
+          <h1>Connect your Dragon Phone workspace</h1>
+          <p>Select or add a Dragon Phone API key to sign in.</p>
           <KeyManager
             initialSelection={null}
             onChange={(selection) => {
@@ -129,7 +129,7 @@ function AppContent() {
   }
 
   if (statusQuery.isPending) {
-    return <ConnectionState title="Connecting to Quo workspace…" />;
+    return <ConnectionState title="Connecting to Dragon Phone workspace…" />;
   }
 
   if (statusQuery.isError || !statusQuery.data?.configured) {
@@ -240,7 +240,7 @@ function MessagingApp({
   const latestMessagesQuery = useQuery({
     queryKey: ['inbox-latest-messages', selectedNumberId],
     queryFn: () => {
-      if (!selectedNumberId) throw new Error('Select a Quo phone number to load message previews.');
+      if (!selectedNumberId) throw new Error('Select a Dragon Phone number to load message previews.');
       return api.messages.list({
         phoneNumberId: selectedNumberId,
         limit: 50,
@@ -351,8 +351,8 @@ function MessagingApp({
   return (
     <div className="messaging-app-shell">
       <header className="messaging-toolbar">
-        <div className="messaging-toolbar__key">
-          <label htmlFor="active-key-select">Active key</label>
+        <div className="messaging-toolbar__key-selector">
+          <label htmlFor="active-key-select">Active Dragon Phone key</label>
           <select
             id="active-key-select"
             value={keySelection?.type === 'env' ? keySelection.id : keySelection?.type === 'custom' ? `custom-${keySelection.key.slice(-8)}` : ''}
@@ -388,6 +388,11 @@ function MessagingApp({
               </option>
             ))}
           </select>
+          {keySelection && (
+            <span className="key-selector__active-badge">
+              Active: {keySelection.type === 'env' ? keySelection.id.replace('key-', 'Key ') : `Custom ·…${keySelection.key.slice(-4)}`}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => void onSignOut()}
@@ -448,7 +453,7 @@ function MessagingApp({
               <button type="button" onClick={() => void refetchPhoneNumbers()}>Retry</button>
             </div>
           ) : phoneNumbers.length === 0 ? (
-            <div className="sidebar-loading">No Quo phone numbers are available to this API key.</div>
+            <div className="sidebar-loading">No Dragon Phone numbers are available to this API key.</div>
           ) : conversationsError ? (
             <div className="sidebar-loading" role="alert">
               <p>{conversationsError.message}</p>
