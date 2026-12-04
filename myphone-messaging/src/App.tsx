@@ -442,18 +442,6 @@ function MessagingApp({
       </header>
       <div className={`messaging-layout ${mobileDetail ? 'mobile-detail' : ''}`}>
         <aside className="sidebar">
-          <div className="sidebar__key-manager">
-            <KeyManager
-              initialSelection={keySelection}
-              onChange={(selection) => {
-                if (!selection) {
-                  onChangeKey(null);
-                  return;
-                }
-                onChangeKey(selection);
-              }}
-            />
-          </div>
           <PhoneNumberSwitcher
             phoneNumbers={phoneNumbers}
             selectedId={selectedNumberId}

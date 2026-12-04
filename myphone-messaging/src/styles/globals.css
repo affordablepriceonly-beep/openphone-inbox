@@ -398,13 +398,6 @@ a:hover {
   margin-left: 10px;
 }
 
-/* Sidebar key manager */
-.sidebar__key-manager {
-  border-bottom: 1px solid var(--border-color);
-  padding: 12px;
-  background: var(--surface);
-}
-
 .connection-state__signout {
   margin-top: 12px;
   padding: 8px 16px;
@@ -418,14 +411,6 @@ a:hover {
 
 .connection-state__signout:hover {
   background: var(--primary-hover);
-}
-
-.key-manager__security {
-  margin: 10px 0 0 0;
-  font-size: 11px;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--border-color);
-  padding-top: 8px;
 }
 
 .key-selector__refreshing {
