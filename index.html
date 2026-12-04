@@ -68,8 +68,8 @@
         </label>
         <div class="inbox-tabs" role="tablist" aria-label="Conversation status">
           <button class="tab is-selected" role="tab" aria-selected="true" id="tab-open" aria-controls="panel-open" data-tab="open">Open <span>12</span></button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-done" aria-controls="panel-done" data-tab="done">Done</button>
-          <button class="tab" role="tab" aria-selected="false" id="tab-all" aria-controls="panel-all" data-tab="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-done" aria-controls="panel-done" data-tab="done">Done <span>0</span></button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-all" aria-controls="panel-all" data-tab="all">All <span>0</span></button>
         </div>
 
         <section class="conversation-list" id="conversation-list" aria-label="Conversations" role="listbox">
@@ -244,6 +244,7 @@
           </div>
         </div>
       </aside>
+      <div class="inbox-backdrop" aria-hidden="true"></div>
       <div class="details-backdrop" aria-hidden="true"></div>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
