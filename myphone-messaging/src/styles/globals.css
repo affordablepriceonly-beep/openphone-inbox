@@ -212,3 +212,119 @@ a:hover {
 }
 
 /* Reduced motion */
+/* KeyManager */
+.key-manager {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+
+.key-manager h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.key-manager__select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.key-manager__select label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.key-manager__select select {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-width: 200px;
+}
+
+.key-manager__delete {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--error);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.key-manager__delete:hover {
+  opacity: 0.9;
+}
+
+.key-manager__add {
+  margin-bottom: 12px;
+}
+
+.key-manager__add-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.key-manager__add-btn:hover {
+  background: var(--primary-hover);
+}
+
+.key-manager__add-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.key-manager__add-form input {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-width: 150px;
+}
+
+.key-manager__add-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.key-manager__add-actions button {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.key-manager__add-actions button:first-child {
+  background: var(--primary);
+  color: #fff;
+}
+
+.key-manager__add-actions button:last-child {
+  background: var(--surface-hover);
+  color: var(--text-color);
+}
+
+.key-manager__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}

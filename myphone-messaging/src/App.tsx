@@ -5,17 +5,20 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { api } from './api/client';
+import { api, setKeySelection, type KeySelection } from './api/client';
 import type { Conversation, MessagesResponse } from './api/client';
 import { ConversationView } from './pages/ConversationView/ConversationView';
 import { NewMessageView } from './pages/NewMessageView/NewMessageView';
 import { ConversationList } from './components/ConversationList/ConversationList';
 import { PhoneNumberSwitcher } from './components/PhoneNumberSwitcher/PhoneNumberSwitcher';
+import { KeyManager } from './components/KeyManager/KeyManager';
 import type { Message } from './types/message';
 import { usePhoneNumbers } from './hooks/usePhoneNumbers';
 import { useConversations } from './hooks/useMessages';
 import './styles/globals.css';
 import './styles/layout.css';
+
+const CUSTOM_KEYS_STORAGE_KEY = 'quo-custom-keys';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,7 +38,35 @@ function App() {
   );
 }
 
+const ENV_KEYS: { id: string; label: string }[] = [
+  { id: 'key-1', label: 'Key 1' },
+  { id: 'key-2', label: 'Key 2' },
+  { id: 'key-3', label: 'Key 3' },
+];
+
 function AppContent() {
+  const [keySelection, setKeySelectionState] = useState<KeySelection>(null);
+
+  // Initialize key selection from localStorage and sync with API client
+  useEffect(() => {
+    const saved = localStorage.getItem('quo-selected-key');
+    if (saved) {
+      const envKey = ENV_KEYS.find((k) => k.id === saved);
+      if (envKey) {
+        setKeySelectionState({ type: 'env', id: saved });
+        setKeySelection({ type: 'env', id: saved });
+        return;
+      }
+      const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
+      const customKeys: Record<string, string> = JSON.parse(stored);
+      if (customKeys[saved]) {
+        const selection: KeySelection = { type: 'custom', key: customKeys[saved] };
+        setKeySelectionState(selection);
+        setKeySelection(selection);
+      }
+    }
+  }, []);
+
   const statusQuery = useQuery({
     queryKey: ['api-status'],
     queryFn: api.status,
@@ -61,18 +92,35 @@ function AppContent() {
       <ConnectionState
         title="Connect your Quo workspace"
         detail={statusQuery.data.configurationError
-          ?? 'Enter your Quo API key to configure the local server.'}
-        action={<QuoKeySetup onCheckConnection={async () => (
-          (await statusQuery.refetch()).data?.configured === true
-        )} />}
+          ?? 'Select or add a Quo API key to connect your workspace.'}
+        action={
+          <KeyManager
+            initialSelection={keySelection}
+            onChange={(selection) => {
+              setKeySelectionState(selection);
+              setKeySelection(selection);
+              void statusQuery.refetch();
+            }}
+          />
+        }
       />
     );
   }
 
   return (
-    <MessagingApp onCheckSignedOut={async () => (
-      (await statusQuery.refetch()).data?.configured === false
-    )} />
+    <div>
+      <KeyManager
+        initialSelection={keySelection}
+        onChange={(selection) => {
+          setKeySelectionState(selection);
+          setKeySelection(selection);
+          void statusQuery.refetch();
+        }}
+      />
+      <MessagingApp onCheckSignedOut={async () => (
+        (await statusQuery.refetch()).data?.configured === false
+      )} />
+    </div>
   );
 }
 

@@ -55,6 +55,12 @@ async function fetchApi<T>(
   headers.set('Quo-Api-Version', API_VERSION);
   if (options.body) headers.set('Content-Type', 'application/json');
 
+  if (keySelection?.type === 'env') {
+    headers.set('X-Selected-Key-Id', keySelection.id);
+  } else if (keySelection?.type === 'custom') {
+    headers.set('X-Quo-API-Key', keySelection.key);
+  }
+
   const response = await fetchWithRetry(`${API_BASE}${endpoint}`, {
     ...options,
     headers,
@@ -135,6 +141,22 @@ export interface Contact {
 export interface ApiStatus {
   configured: boolean;
   configurationError?: string;
+  keySource?: string | null;
+}
+
+export type KeySelection =
+  | { type: 'env'; id: string }
+  | { type: 'custom'; key: string }
+  | null;
+
+let keySelection: KeySelection = null;
+
+export function setKeySelection(selection: KeySelection) {
+  keySelection = selection;
+}
+
+export function getKeySelection(): KeySelection {
+  return keySelection;
 }
 
 export const api = {

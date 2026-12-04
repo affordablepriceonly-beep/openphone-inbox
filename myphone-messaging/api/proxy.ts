@@ -2,38 +2,59 @@ export default async function handler(req, res) {
   const url = req.url || '/';
   const path = url.replace(/^\/api\//, '');
 
-  // CORS headers for browser-based frontend
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Quo-Api-Version');
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization, Quo-Api-Version, X-Selected-Key-Id, X-Quo-API-Key',
+  );
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }
 
-  // GET /api/status — report whether Quo is configured via env var
-  if (path === 'status' && req.method === 'GET') {
-    return res.status(200).json({ configured: Boolean(process.env.QUO_API_KEY) });
+  const selectedKeyId = (req.headers['x-selected-key-id'] as string) || '';
+  const customKey = (req.headers['x-quo-api-key'] as string) || '';
+
+  let apiKey: string | null = null;
+  let keySource: string | null = null;
+
+  if (customKey) {
+    apiKey = customKey;
+    keySource = 'custom';
+  } else if (selectedKeyId) {
+    const envVarName = `QUO_API_KEY_${selectedKeyId.replace('key-', '')}`;
+    apiKey = process.env[envVarName] || null;
+    keySource = selectedKeyId;
+  } else {
+    apiKey = process.env.QUO_API_KEY || null;
+    keySource = 'default';
   }
 
-  const apiKey = process.env.QUO_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({
-      message: 'QUO_API_KEY not configured. Set it in Vercel project environment variables.',
+  // GET /api/status — report configuration state
+  if (path === 'status' && req.method === 'GET') {
+    return res.status(200).json({
+      configured: Boolean(apiKey),
+      keySource: apiKey ? keySource : null,
     });
   }
 
-  // POST /api/configure — not supported when key comes from env var
+  // POST /api/configure — not supported when keys come from env vars / UI selector
   if (path === 'configure' && req.method === 'POST') {
     return res.status(400).json({
-      message: 'API key is configured via Vercel environment variables. Set QUO_API_KEY in the project dashboard.',
+      message:
+        'Use the key selector to choose a configured key, or add a custom key in the UI.',
     });
   }
 
-  // POST /api/signout — not supported when key comes from env var
+  // POST /api/signout — clear key selection
   if (path === 'signout' && req.method === 'POST') {
-    return res.status(400).json({
-      message: 'Cannot sign out when using environment variable configuration.',
+    return res.status(200).json({ message: 'Key selection cleared.' });
+  }
+
+  if (!apiKey) {
+    return res.status(503).json({
+      message: 'No Quo API key configured. Select or add a key in the UI.',
     });
   }
 
@@ -41,7 +62,7 @@ export default async function handler(req, res) {
   const targetUrl = `https://api.quo.com/${path}`;
 
   try {
-    const headers = {
+    const headers: Record<string, string> = {
       Authorization: `Bearer ${apiKey}`,
       'Quo-Api-Version': '2026-03-30',
     };
@@ -61,12 +82,7 @@ export default async function handler(req, res) {
     const responseText = await response.text();
 
     res.status(response.status);
-    for (const [key, value] of response.headers.entries()) {
-      if (key.toLowerCase() === 'content-type') {
-        res.setHeader(key, value);
-      }
-    }
-
+    res.setHeader('Content-Type', response.headers.get('content-type') || 'application/json');
     res.send(responseText);
   } catch (error) {
     res.status(502).json({ message: 'Failed to reach Quo API.' });
