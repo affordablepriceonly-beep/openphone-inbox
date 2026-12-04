@@ -169,9 +169,12 @@ function updateTabCounts(): void {
   const doneTab = document.querySelector<HTMLButtonElement>('#tab-done');
   const allTab = document.querySelector<HTMLButtonElement>('#tab-all');
   
-  openTab?.querySelector('span')?.textContent = String(openCount);
-  doneTab?.querySelector('span')?.textContent = String(doneCount);
-  allTab?.querySelector('span')?.textContent = String(allCount);
+  const openSpan = openTab?.querySelector('span');
+  const doneSpan = doneTab?.querySelector('span');
+  const allSpan = allTab?.querySelector('span');
+  if (openSpan) openSpan.textContent = String(openCount);
+  if (doneSpan) doneSpan.textContent = String(doneCount);
+  if (allSpan) allSpan.textContent = String(allCount);
 }
 
 function messageAt(index: number): Message {
@@ -532,7 +535,6 @@ for (const tab of tabButtons) {
   });
 }
 
-const detailsToggle = document.querySelector<HTMLButtonElement>('.details-toggle');
 const detailsPanel = document.querySelector<HTMLDivElement>('.details-panel');
 
 detailsToggle?.addEventListener('click', () => {
