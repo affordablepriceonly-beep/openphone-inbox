@@ -1,0 +1,28 @@
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Animation for queued status */
+.status-icon.queued svg {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .status-icon.queued svg {
+    animation: none;
+  }
+}

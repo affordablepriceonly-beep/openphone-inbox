@@ -1,0 +1,131 @@
+.conversation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 12px;
+  background: var(--bg-color, #fff);
+  border-bottom: 1px solid #e5e5ea;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #007aff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.header-back:hover {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.header-back:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 2px;
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #8e8e93;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+
+.status-dot.online {
+  background: #34c759;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #007aff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.header-action:hover:not(:disabled) {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.header-action:disabled {
+  color: #c7c7cc;
+  cursor: not-allowed;
+}
+
+.header-action:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 2px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .conversation-header {
+    border-bottom-color: #38383a;
+  }
+  
+  .header-name {
+    color: #fff;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .header-back,
+  .header-action {
+    transition: none;
+  }
+}

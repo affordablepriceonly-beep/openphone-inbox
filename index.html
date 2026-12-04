@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1a2e" media="(prefers-color-scheme: dark)">
+    <title>OpenPhone Inbox</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a href="#message-scroll" class="skip-link">Skip to messages</a>
+    <main class="app-shell" role="main">
+      <nav class="rail" aria-label="Main navigation" role="navigation">
+        <a class="brand-mark" href="#" aria-label="OpenPhone home">o<span>.</span></a>
+        <div class="rail-group">
+          <button class="rail-button is-active" aria-label="Inbox" title="Inbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M4 13h4l1.5 2h5L16 13h4"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Contacts" title="Contacts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19zM16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.8 4.8 0 0 1 3.5 4.6V19"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Calls" title="Calls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.5 8.3 9.7a14 14 0 0 0 6 6l2.2-1.7 3.7 2.8-.8 3.4a1.7 1.7 0 0 1-1.9 1.3A18.2 18.2 0 0 1 2.5 6.5a1.7 1.7 0 0 1 1.3-1.9z"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Tasks" title="Tasks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/><path d="M20 12v7H4V5h10"/></svg>
+          </button>
+        </div>
+        <div class="rail-bottom">
+          <button class="rail-button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1-.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z"/></svg>
+          </button>
+          <button class="profile-avatar" aria-label="Account: Alex Morgan">AM</button>
+        </div>
+      </nav>
+
+      <aside class="inbox-panel" aria-label="Inbox conversations" role="complementary">
+        <header class="inbox-heading">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <button class="workspace-switcher" aria-haspopup="listbox" aria-expanded="false">Northstar Studio <span aria-hidden="true">⌄</span></button>
+          </div>
+          <button class="icon-button" aria-label="Compose new message" title="Compose">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </header>
+
+        <div class="inbox-title-row">
+          <h1>Inbox</h1>
+          <button class="more-button" aria-label="Inbox options" aria-haspopup="menu">•••</button>
+        </div>
+        <label class="search-box" for="conversation-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+          <input id="conversation-search" type="search" placeholder="Search conversations" autocomplete="off" aria-label="Search conversations">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="inbox-tabs" role="tablist" aria-label="Conversation status">
+          <button class="tab is-selected" role="tab" aria-selected="true" id="tab-open" aria-controls="panel-open">Open <span>12</span></button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-done" aria-controls="panel-done">Done</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-all" aria-controls="panel-all">All</button>
+        </div>
+
+        <section class="conversation-list" id="conversation-list" aria-label="Conversations" role="listbox">
+          <button class="conversation-card is-current" data-name="Olivia Chen" data-number="+1 (415) 555-0182" role="option" aria-selected="true">
+            <span class="contact-avatar avatar-lilac" aria-hidden="true">OC</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Olivia Chen</strong><time>10:42 AM</time></span>
+              <span class="conversation-preview">That works perfectly, thank you!</span>
+              <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span><span class="unread-dot" aria-label="Unread message"></span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Marcus Reed" data-number="+1 (212) 555-0134" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-peach" aria-hidden="true">MR</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Marcus Reed</strong><time>9:18 AM</time></span>
+              <span class="conversation-preview">Could you send over the updated quote?</span>
+              <span class="conversation-bottom"><span class="number-label">Sales · (212) 555-0198</span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Harbor & Pine" data-number="+1 (206) 555-0141" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-mint" aria-hidden="true">HP</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Harbor &amp; Pine</strong><time>Yesterday</time></span>
+              <span class="conversation-preview">You: We'll have the first draft ready...</span>
+              <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Nina Patel" data-number="+1 (650) 555-0127" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-blue" aria-hidden="true">NP</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Nina Patel</strong><time>Yesterday</time></span>
+              <span class="conversation-preview">Thanks! I'll check with the team.</span>
+              <span class="conversation-bottom"><span class="number-label">Support · (650) 555-0106</span><span class="unread-count">2</span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Elliot James" data-number="+1 (323) 555-0173" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-yellow" aria-hidden="true">EJ</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Elliot James</strong><time>Tue</time></span>
+              <span class="conversation-preview">Are we still on for Thursday?</span>
+              <span class="conversation-bottom"><span class="number-label">Sales · (212) 555-0198</span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Sofia Alvarez" data-number="+1 (310) 555-0192" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-rose" aria-hidden="true">SA</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Sofia Alvarez</strong><time>Mon</time></span>
+              <span class="conversation-preview">Photo attached</span>
+              <span class="conversation-bottom"><span class="number-label">Studio · (415) 555-0100</span></span>
+            </span>
+          </button>
+          <button class="conversation-card" data-name="Theo & Co." data-number="+1 (503) 555-0166" role="option" aria-selected="false">
+            <span class="contact-avatar avatar-slate" aria-hidden="true">TC</span>
+            <span class="conversation-copy">
+              <span class="conversation-top"><strong>Theo &amp; Co.</strong><time>Mon</time></span>
+              <span class="conversation-preview">You: Absolutely, I'll take care of it.</span>
+              <span class="conversation-bottom"><span class="number-label">Support · (650) 555-0106</span></span>
+            </span>
+          </button>
+        </section>
+        <footer class="inbox-footer">
+          <span class="presence-dot"></span>
+          <span>All systems operational</span>
+          <button aria-label="Help">?</button>
+        </footer>
+      </aside>
+
+      <section class="thread-panel" aria-label="Message thread" role="region">
+        <header class="thread-header">
+          <div class="thread-person">
+            <span class="contact-avatar avatar-lilac" aria-hidden="true">OC</span>
+            <div>
+              <div class="person-name-row"><h2 id="thread-contact-name">Olivia Chen</h2><span class="verified-mark" title="Saved contact" aria-label="Verified contact">✓</span></div>
+              <p id="thread-contact-number">+1 (415) 555-0182 <span class="separator-dot" aria-hidden="true">·</span> <span class="online-status">Available</span></p>
+            </div>
+          </div>
+          <div class="thread-actions">
+            <button class="header-action" aria-label="Call Olivia Chen" title="Call">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 7.5 8.3 9.7a14 14 0 0 0 6 6l2.2-1.7 3.7 2.8-.8 3.4a1.7 1.7 0 0 1-1.9 1.3A18.2 18.2 0 0 1 2.5 6.5a1.7 1.7 0 0 1 1.3-1.9z"/></svg>
+            </button>
+            <button class="header-action" aria-label="Search in conversation" title="Search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            </button>
+            <button class="header-action details-toggle" aria-label="Contact details" title="Contact details" aria-expanded="false" aria-controls="details-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1.3A5.7 5.7 0 0 1 10.7 13h2.6a5.7 5.7 0 0 1 5.7 5.7V20z"/></svg>
+            </button>
+            <span class="header-divider" aria-hidden="true"></span>
+            <button class="header-action" aria-label="More conversation actions" title="More" aria-haspopup="menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="thread-context" aria-hidden="true">
+          <span class="context-icon">✦</span>
+          <span>Conversation with <strong>Olivia Chen</strong></span>
+          <span class="context-spacer"></span>
+          <span class="context-number">via Studio <span aria-hidden="true">·</span> (415) 555-0100</span>
+        </div>
+
+        <div class="message-scroll" id="message-scroll" aria-label="Messages" role="log" aria-live="polite" aria-atomic="false">
+          <div id="message-list" class="message-list"></div>
+          <button class="jump-latest" id="jump-latest" type="button" aria-label="Jump to latest message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <span>Latest</span>
+          </button>
+        </div>
+
+        <form class="composer" id="composer" aria-label="Message composer">
+          <div class="composer-toolbar">
+            <div class="sending-from">
+              <span class="sending-label" id="sending-label">From</span>
+              <button type="button" id="sending-number" class="sending-number" aria-labelledby="sending-label" aria-haspopup="listbox" aria-expanded="false">Studio <span aria-hidden="true">·</span> (415) 555-0100 <span aria-hidden="true">⌄</span></button>
+            </div>
+            <div class="composer-tools">
+              <button type="button" class="tool-button" aria-label="Attach file" title="Attach file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.6 8.6a5.2 5.2 0 0 1-7.4-7.4l9.1-9.1a3.5 3.5 0 0 1 4.9 4.9L9.4 17.6a1.8 1.8 0 0 1-2.5-2.5l8.4-8.4"/></svg>
+              </button>
+              <button type="button" class="tool-button" aria-label="Add emoji" title="Emoji">☺</button>
+              <button type="button" class="tool-button" aria-label="Insert template" title="Templates">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="composer-input-wrapper">
+            <label class="composer-input-label" for="message-input" id="message-input-label">Message</label>
+            <textarea id="message-input" rows="2" maxlength="1600" placeholder="Write a message..." aria-labelledby="message-input-label" aria-describedby="character-count"></textarea>
+          </div>
+          <div class="composer-bottom">
+            <span class="composer-hint">Press <kbd>Enter</kbd> to send <span aria-hidden="true">·</span> <kbd>Shift + Enter</kbd> for a new line</span>
+            <div class="send-controls"><span id="character-count" class="character-count" aria-live="polite">0 / 1600</span><button class="send-button" type="submit" disabled>Send <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="details-panel" aria-label="Contact details" id="details-panel">
+        <div class="details-heading"><h2>Contact</h2><button class="more-button" aria-label="Contact options">•••</button></div>
+        <div class="contact-profile">
+          <span class="contact-avatar avatar-lilac profile-avatar-large">OC</span>
+          <h3>Olivia Chen</h3>
+          <p>Customer since Aug 2024</p>
+          <div class="profile-actions">
+            <button aria-label="Call contact"><span>☎</span>Call</button>
+            <button aria-label="Add note"><span>＋</span>Note</button>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-title"><h3>Contact details</h3><button aria-label="Edit contact">Edit</button></div>
+          <div class="detail-item"><span class="detail-label">Phone</span><span>+1 (415) 555-0182</span></div>
+          <div class="detail-item"><span class="detail-label">Email</span><span>olivia.chen@email.com</span></div>
+          <div class="detail-item"><span class="detail-label">Company</span><span>Fieldwork Design</span></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-title"><h3>Recent activity</h3><button aria-label="View all activity">View all</button></div>
+          <div class="activity-item"><span class="activity-icon call-icon">↗</span><span><strong>Outgoing call</strong><small>Oct 28 · 4 min 12 sec</small></span></div>
+          <div class="activity-item"><span class="activity-icon note-icon">▤</span><span><strong>Note added</strong><small>Oct 24 · Project kickoff</small></span></div>
+        </div>
+        <div class="detail-section tags-section">
+          <div class="detail-title"><h3>Tags</h3><button aria-label="Add tag">＋</button></div>
+          <div class="tag-list"><span class="tag tag-violet">Client</span><span class="tag tag-green">Active</span><span class="tag tag-add">+ Add tag</span></div>
+        </div>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

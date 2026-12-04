@@ -1,0 +1,110 @@
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--bg-color, #fff);
+}
+
+.conversation-list.loading,
+.conversation-list.empty {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text-secondary, #8e8e93);
+}
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-color, #e5e5ea);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.conversation-item:hover {
+  background: var(--surface, #f0f0f0);
+}
+
+.conversation-item.selected {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.conversation-item:focus-visible {
+  outline: 2px solid var(--primary, #007aff);
+  outline-offset: -2px;
+}
+
+.conversation-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conversation-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color, #1a1a1a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-item-time {
+  font-size: 11px;
+  color: var(--text-secondary, #8e8e93);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.conversation-item-preview {
+  font-size: 13px;
+  color: var(--text-secondary, #8e8e93);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.conversation-list-more {
+  padding: 12px;
+  background: transparent;
+  border: none;
+  color: var(--primary, #007aff);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conversation-list-more:hover:not(:disabled) {
+  background: var(--surface, #f0f0f0);
+}
+
+.conversation-list-more:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-item {
+    transition: none;
+  }
+}

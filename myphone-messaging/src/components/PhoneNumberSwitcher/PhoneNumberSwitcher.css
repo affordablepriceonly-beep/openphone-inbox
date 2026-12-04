@@ -1,0 +1,121 @@
+.phone-switcher {
+  position: relative;
+  border-bottom: 1px solid var(--border-color, #e5e5ea);
+  padding: 8px 12px;
+  background: var(--bg-color, #fff);
+}
+
+.phone-switcher-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface, #f0f0f0);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-color, #1a1a1a);
+  transition: background 0.15s ease;
+}
+
+.phone-switcher-trigger:hover {
+  background: var(--surface-hover, #e8e8e8);
+}
+
+.phone-switcher-trigger:focus-visible {
+  outline: 2px solid var(--primary, #007aff);
+  outline-offset: 2px;
+}
+
+.phone-switcher-icon {
+  color: var(--primary, #007aff);
+  display: flex;
+}
+
+.phone-switcher-label {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phone-switcher-chevron {
+  transition: transform 0.2s ease;
+  color: var(--text-secondary, #8e8e93);
+}
+
+.phone-switcher-chevron.open {
+  transform: rotate(180deg);
+}
+
+.phone-switcher-menu {
+  list-style: none;
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 12px;
+  right: 12px;
+  z-index: 200;
+  background: var(--bg-color, #fff);
+  border: 1px solid var(--border-color, #e5e5ea);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  animation: menuIn 0.15s ease;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.phone-switcher-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.phone-switcher-option:hover {
+  background: var(--surface, #f0f0f0);
+}
+
+.phone-switcher-option.selected {
+  background: rgba(0, 122, 255, 0.08);
+}
+
+.option-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color, #1a1a1a);
+}
+
+.option-number {
+  font-size: 12px;
+  color: var(--text-secondary, #8e8e93);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-switcher-menu {
+    animation: none;
+  }
+  .phone-switcher-chevron {
+    transition: none;
+  }
+}

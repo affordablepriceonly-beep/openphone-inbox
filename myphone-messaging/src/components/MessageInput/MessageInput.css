@@ -1,0 +1,126 @@
+.message-input-container {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background: var(--bg-color, #fff);
+  border-top: 1px solid #e5e5ea;
+  position: relative;
+}
+
+.message-input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: #f0f0f0;
+  border-radius: 24px;
+  padding: 6px 8px 6px 12px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.message-input-wrapper:focus-within {
+  background: #e8e8e8;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+}
+
+.message-input {
+  flex: 1;
+  min-height: 32px;
+  max-height: 148px;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1a1a1a;
+  font-family: inherit;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.message-input::placeholder {
+  color: #8e8e93;
+}
+
+.message-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message-input-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #007aff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.send-button:hover:not(:disabled) {
+  background: rgba(0, 122, 255, 0.1);
+}
+
+.send-button:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 2px;
+}
+
+.send-button:disabled {
+  color: #c7c7cc;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.char-count {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  color: #8e8e93;
+  pointer-events: none;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .message-input-container {
+    border-top-color: #38383a;
+  }
+  
+  .message-input-wrapper {
+    background: #2c2c2e;
+  }
+  
+  .message-input-wrapper:focus-within {
+    background: #38383a;
+  }
+  
+  .message-input {
+    color: #fff;
+  }
+  
+  .message-input::placeholder {
+    color: #8e8e93;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .message-input-wrapper,
+  .send-button {
+    transition: none;
+  }
+}

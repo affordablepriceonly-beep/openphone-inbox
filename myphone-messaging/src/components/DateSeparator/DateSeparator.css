@@ -1,0 +1,36 @@
+.date-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: #8e8e93;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  user-select: none;
+}
+
+.date-separator-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e5ea;
+  max-width: 120px;
+}
+
+.date-separator-text {
+  white-space: nowrap;
+  background: var(--bg-color, #fff);
+  padding: 0 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .date-separator-line {
+    background: #38383a;
+  }
+  
+  .date-separator-text {
+    background: var(--bg-color, #000);
+  }
+}

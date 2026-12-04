@@ -1,0 +1,1449 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "agent-platform-mcp": {
+      "type": "remote",
+      "url": "https://aiplatform.googleapis.com/mcp/generate"
+    },
+    "airbyte-agent-mcp": {
+      "type": "remote",
+      "url": "https://mcp.airbyte.ai/mcp"
+    },
+    "airbyte-knowledge-mcp": {
+      "type": "remote",
+      "url": "https://airbyte.mcp.kapa.ai"
+    },
+    "amazon-keyspaces-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.amazon-keyspaces-mcp-server==0.0.14"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "anaconda": {
+      "type": "remote",
+      "url": "https://anaconda.com/api/mcp"
+    },
+    "apify": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server"
+      ],
+      "environment": {
+        "APIFY_TOKEN": "your_apify_api_token"
+      }
+    },
+    "astronomer-docs-mcp": {
+      "type": "remote",
+      "url": "https://www.astronomer.io/docs/_mcp/server"
+    },
+    "atlassian": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "CONFLUENCE_URL",
+        "-e",
+        "CONFLUENCE_USERNAME",
+        "-e",
+        "CONFLUENCE_API_TOKEN",
+        "-e",
+        "JIRA_URL",
+        "-e",
+        "JIRA_USERNAME",
+        "-e",
+        "JIRA_API_TOKEN",
+        "ghcr.io/sooperset/mcp-atlassian@sha256:27c8e5b890e16134a443f49683eaa794fdb48ed5bef785c1b4c88a0cd729df56"
+      ],
+      "environment": {
+        "CONFLUENCE_URL": "{{CONFLUENCE_URL}}",
+        "CONFLUENCE_USERNAME": "{{CONFLUENCE_USERNAME}}",
+        "CONFLUENCE_API_TOKEN": "{{CONFLUENCE_API_TOKEN}}",
+        "JIRA_URL": "{{JIRA_URL}}",
+        "JIRA_USERNAME": "{{JIRA_USERNAME}}",
+        "JIRA_API_TOKEN": "{{JIRA_API_TOKEN}}"
+      }
+    },
+    "aws": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws==1.6.2",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--metadata",
+        "AWS_REGION={{AWS_REGION}}"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "aws-api-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-api-mcp-server==1.3.45"
+      ],
+      "environment": {
+        "AWS_API_MCP_PROFILE_NAME": "{{AWS_PROFILE}}",
+        "AWS_REGION": "us-east-1",
+        "READ_OPERATIONS_ONLY": "true",
+        "AWS_API_MCP_ALLOW_UNRESTRICTED_LOCAL_FILE_ACCESS": "no-access",
+        "AWS_API_MCP_TELEMETRY": "false",
+        "AWS_PROFILE": "default"
+      }
+    },
+    "aws-data-processing": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-dataprocessing-mcp-server==0.1.31"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "aws-kb-retrieval-server": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-aws-kb-retrieval"
+      ],
+      "environment": {
+        "AWS_ACCESS_KEY_ID": "your_aws_access_key_id",
+        "AWS_SECRET_ACCESS_KEY": "your_aws_secret_access_key",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "aws-redshift-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.redshift-mcp-server==0.0.25"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "aws-serverless-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-serverless-mcp-server==0.1.19"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "awslabs-kinesis-mcp-server": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.kinesis-mcp-server==0.1.2"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-west-2",
+        "KINESIS-READONLY": "true"
+      }
+    },
+    "axiom": {
+      "type": "local",
+      "command": "{{AXIOM_BINARY_PATH}}/axiom-mcp",
+      "args": [
+        "--config",
+        "{{AXIOM_CONFIG_PATH}}"
+      ],
+      "environment": {
+        "AXIOM_BINARY_PATH": "/path/to/axiom-mcp",
+        "AXIOM_TOKEN": "xaat-your-token",
+        "AXIOM_URL": "https://api.axiom.co",
+        "AXIOM_ORG_ID": "your-org-id"
+      }
+    },
+    "azure": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure/mcp@3.0.0-beta.21",
+        "server",
+        "start",
+        "--read-only"
+      ],
+      "environment": {
+        "AZURE_MCP_COLLECT_TELEMETRY": "false",
+        "AZURE_MCP_COLLECT_TELEMETRY_MICROSOFT": "false"
+      }
+    },
+    "azure-devops": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@1.0.0",
+        "--hash",
+        "sha1:742d3aa74ec8a13283a62c77c9fc5c2a0d276624",
+        "{{AZURE_DEVOPS_ORG}}"
+      ]
+    },
+    "bigquery-mcp": {
+      "type": "remote",
+      "url": "https://bigquery.googleapis.com/mcp"
+    },
+    "brave-search": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "environment": {
+        "BRAVE_API_KEY": "your_brave_api_key_here"
+      }
+    },
+    "browserbase": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "@browserbasehq/mcp"
+      ],
+      "environment": {
+        "BROWSERBASE_API_KEY": "your_browserbase_api_key",
+        "BROWSERBASE_PROJECT_ID": "your_browserbase_project_id"
+      }
+    },
+    "clickup": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@taazkareem/clickup-mcp-server@0.8.4",
+        "--hash",
+        "sha512:TuWPCubHFrRNbghj34th+QFdOqwGljs0QP55s+d73JhsFVoKaXFuS4c5bHat8qwV9UyF6hAeX87UP0SmeH/QRg=="
+      ],
+      "environment": {
+        "CLICKUP_API_KEY": "{{CLICKUP_API_KEY}}",
+        "CLICKUP_TEAM_ID": "{{CLICKUP_TEAM_ID}}",
+        "DOCUMENT_SUPPORT": "{{DOCUMENT_SUPPORT}}"
+      }
+    },
+    "cloudflare": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://observability.mcp.cloudflare.com/sse"
+      ],
+      "environment": {
+        "CLOUDFLARE_API_TOKEN": "your_cloudflare_api_token_here"
+      }
+    },
+    "codegen": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/codegen-sh/codegen-sdk.git#egg=codegen-mcp-server&subdirectory=codegen-examples/examples/codegen-mcp-server",
+        "codegen-mcp-server"
+      ],
+      "environment": {
+        "PREREQUISITES": "Requires uv and Python 3.12+"
+      }
+    },
+    "companion-smoke-test": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ]
+    },
+    "composer-trade": {
+      "environment": {
+        "COMPOSER_API_KEY": "your_composer_api_key",
+        "COMPOSER_SECRET_KEY": "your_composer_secret_key"
+      }
+    },
+    "confluent": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@confluentinc/mcp-confluent@1.4.0",
+        "--config",
+        "{{CONFLUENT_CONFIG_PATH}}",
+        "--allow-tools",
+        "search-product-docs,get-product-doc-page,explain-disabled-tools,list-topics,list-consumer-groups,describe-consumer-group,get-consumer-group-lag,get-topic-config,consume-messages,list-schemas,list-organizations,list-environments,read-environment,list-clusters,list-flink-statements,read-flink-statement,get-flink-statement-exceptions,list-flink-catalogs,list-flink-databases,list-flink-tables,describe-flink-table,get-flink-table-info,check-flink-statement-health,detect-flink-statement-issues,get-flink-statement-profile,list-connectors,get-connector-config,get-connector-offsets,get-connector-status,get-connector-tasks,get-connector-error-summary,get-connector-error-recommendations,get-connector-logs,search-topics-by-tag,search-topics-by-name,list-tags,list-tableflow-topics,read-tableflow-topic,list-tableflow-regions,list-tableflow-catalog-integrations,list-available-metrics,query-metrics,list-billing-costs"
+      ],
+      "environment": {
+        "DO_NOT_TRACK": "true",
+        "CONFLUENT_CONFIG_PATH": "/absolute/path/to/config.yaml"
+      }
+    },
+    "context7": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "environment": {
+        "DEFAULT_MINIMUM_TOKENS": "{{DEFAULT_MINIMUM_TOKENS}}"
+      }
+    },
+    "data-lineage-mcp": {
+      "type": "remote",
+      "url": "https://datalineage.googleapis.com/mcp"
+    },
+    "databricks-sql": {
+      "type": "remote",
+      "url": "https://{{DATABRICKS_WORKSPACE_HOST}}/api/2.0/mcp/sql",
+      "headers": {
+        "Authorization": "Bearer {{DATABRICKS_TOKEN}}"
+      },
+      "environment": {
+        "DATABRICKS_WORKSPACE_HOST": "dbc-12345678-abcd.cloud.databricks.com",
+        "DATABRICKS_TOKEN": "your_databricks_token"
+      }
+    },
+    "datadog-mcp-datadoghq": {
+      "type": "remote",
+      "url": "https://{{DATADOG_MCP_HOST}}/v1/mcp",
+      "environment": {
+        "DATADOG_MCP_HOST": "mcp.datadoghq.com"
+      }
+    },
+    "datahub-mcp": {
+      "type": "remote",
+      "url": "https://mcp.datahub.com/mcp"
+    },
+    "datarobot-global-mcp": {
+      "type": "remote",
+      "url": "https://{{DATAROBOT_HOST}}/api/v2/genai/globalmcp/mcp",
+      "headers": {
+        "Authorization": "Bearer {{DATAROBOT_API_TOKEN}}"
+      },
+      "environment": {
+        "DATAROBOT_HOST": "app.datarobot.com",
+        "DATAROBOT_API_TOKEN": "your_datarobot_api_token"
+      }
+    },
+    "dbhub": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@bytebase/dbhub@0.22.4",
+        "--transport",
+        "stdio",
+        "--config",
+        "{{DBHUB_CONFIG_PATH}}"
+      ],
+      "environment": {
+        "DBHUB_CONFIG_PATH": "/absolute/path/to/dbhub.toml"
+      }
+    },
+    "dbt": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "dbt-mcp"
+      ],
+      "environment": {
+        "DBT_HOST": "cloud.getdbt.com"
+      }
+    },
+    "e2b": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@e2b/mcp-server"
+      ],
+      "environment": {
+        "E2B_API_KEY": "your_e2b_api_key"
+      }
+    },
+    "elastic-agent-builder-mcp": {
+      "type": "remote",
+      "url": "{{KIBANA_URL}}/api/agent_builder/mcp",
+      "headers": {
+        "Authorization": "ApiKey {{ELASTIC_API_KEY}}"
+      },
+      "environment": {
+        "KIBANA_URL": "https://my-deployment.kb.example.com",
+        "ELASTIC_API_KEY": "your_elastic_api_key"
+      }
+    },
+    "esignatures": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-esignatures"
+      ],
+      "environment": {
+        "ESIGNATURES_SECRET_TOKEN": "your_esignatures_api_secret_token"
+      }
+    },
+    "exa": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp-server"
+      ],
+      "environment": {
+        "EXA_API_KEY": "your_exa_api_key_here"
+      }
+    },
+    "figma-dev-mode": {
+      "type": "local"
+    },
+    "filesystem": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "{{ALLOWED_DIRECTORY}}"
+      ],
+      "environment": {
+        "ALLOWED_DIRECTORY": "/Users/username/Documents"
+      }
+    },
+    "firebase": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@14.15.2",
+        "experimental:mcp"
+      ]
+    },
+    "firecrawl": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "environment": {
+        "FIRECRAWL_API_KEY": "fc-your-api-key-here"
+      }
+    },
+    "fireproof": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "{{FIREPROOF_PATH}}/build/index.js"
+      ],
+      "environment": {
+        "FIREPROOF_PATH": "/path/to/fireproof-mcp"
+      }
+    },
+    "fivetran-mcp-server": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/fivetran/fivetran-mcp.git@0f06047e354410b40c5afb25633af1ea490151b8",
+        "fivetran-mcp"
+      ],
+      "environment": {
+        "FIVETRAN_API_KEY": "your_fivetran_api_key",
+        "FIVETRAN_API_SECRET": "your_fivetran_api_secret",
+        "FIVETRAN_ALLOW_WRITES": "false"
+      }
+    },
+    "gcp-pubsub": {
+      "type": "remote",
+      "url": "https://pubsub.googleapis.com/mcp"
+    },
+    "gdrive": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive"
+      ],
+      "environment": {
+        "GDRIVE_CREDENTIALS_PATH": "/path/to/.gdrive-server-credentials.json"
+      }
+    },
+    "genkit": {
+      "type": "local",
+      "command": "npm",
+      "args": [
+        "install",
+        "@genkit-ai/mcp"
+      ],
+      "environment": {
+        "PREREQUISITES": "Requires Node.js 18+ and Genkit SDK installation"
+      }
+    },
+    "git": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "{{REPOSITORY_PATH}}"
+      ],
+      "environment": {
+        "REPOSITORY_PATH": "/path/to/git/repo"
+      }
+    },
+    "git-mcp": {
+      "type": "remote",
+      "url": "https://gitmcp.io/{{OWNER}}/{{REPO}}"
+    },
+    "github": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY",
+        "ghcr.io/github/github-mcp-server@sha256:2afb26356481d1a350e14544a6e160f7f7ec1561a1ea309b823665abf0309036",
+        "stdio"
+      ],
+      "environment": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "github_pat_your_fine_grained_token or ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "GITHUB_READ_ONLY": "1"
+      }
+    },
+    "gitlab": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-gitlab"
+      ],
+      "environment": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "your_gitlab_personal_access_token",
+        "GITLAB_API_URL": "https://gitlab.com/api/v4"
+      }
+    },
+    "google-maps": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-google-maps"
+      ],
+      "environment": {
+        "GOOGLE_MAPS_API_KEY": "your_google_maps_api_key"
+      }
+    },
+    "google-maps-platform-code-assist": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@googlemaps/code-assist-mcp@0.2.0"
+      ]
+    },
+    "google-workspace": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "workspace-mcp==1.4.7",
+        "--hash",
+        "sha256:4e98810f46bd370007e7c9a9337bcaf47cb91e21fed8fb59cf7c68d5a539a49f",
+        "workspace-mcp",
+        "--tool-tier",
+        "core"
+      ],
+      "environment": {
+        "GOOGLE_OAUTH_CLIENT_ID": "your-google-oauth-client-id",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "your-google-oauth-client-secret",
+        "OAUTHLIB_INSECURE_TRANSPORT": "1"
+      }
+    },
+    "grafana-cloud-mcp": {
+      "type": "remote",
+      "url": "https://mcp.grafana.com/mcp"
+    },
+    "ida-pro": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/mrexodia/ida-pro-mcp.git@f0af9fba733fb60fc13365b297b10c82db3771d7",
+        "ida-pro-mcp"
+      ]
+    },
+    "jupyter": {
+      "type": "remote",
+      "url": "{{JUPYTER_MCP_URL}}",
+      "environment": {
+        "JUPYTER_MCP_URL": "http://127.0.0.1:3001/mcp"
+      }
+    },
+    "jupyter-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "jupyter-mcp-server==1.0.2"
+      ],
+      "environment": {
+        "JUPYTER_URL": "http://localhost:8888",
+        "JUPYTER_TOKEN": "your_jupyter_token",
+        "ALLOW_IMG_OUTPUT": "true"
+      }
+    },
+    "kagi": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "kagimcp"
+      ],
+      "environment": {
+        "KAGI_API_KEY": "your_kagi_api_key_here",
+        "KAGI_SUMMARIZER_ENGINE": "cecil"
+      }
+    },
+    "knowledge-catalog-mcp": {
+      "type": "remote",
+      "url": "https://dataplex.googleapis.com/mcp"
+    },
+    "laravel-boost": {
+      "type": "local",
+      "command": "php",
+      "args": [
+        "artisan",
+        "boost:mcp"
+      ]
+    },
+    "linear": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "{{LINEAR_PATH}}/build/index.js"
+      ],
+      "environment": {
+        "LINEAR_API_KEY": "your_linear_api_key",
+        "LINEAR_PATH": "/path/to/linear-mcp"
+      }
+    },
+    "looker-toolbox": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@toolbox-sdk/server@1.5.0",
+        "--prebuilt",
+        "looker",
+        "--stdio"
+      ],
+      "environment": {
+        "LOOKER_BASE_URL": "https://looker.example.com",
+        "LOOKER_CLIENT_ID": "your_looker_client_id",
+        "LOOKER_CLIENT_SECRET": "your_looker_client_secret"
+      }
+    },
+    "matillion": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@matillion/mcp-server@1.20.0"
+      ],
+      "environment": {
+        "MATILLION_CLIENT_ID": "your_matillion_client_id",
+        "MATILLION_CLIENT_SECRET": "your_matillion_client_secret",
+        "MATILLION_REGION": "eu",
+        "READ_ONLY_TOOLS": "true",
+        "DEBUG": ""
+      }
+    },
+    "mcp-grafana": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-grafana==0.17.0",
+        "--disable-write"
+      ],
+      "environment": {
+        "GRAFANA_URL": "https://my-stack.grafana.net",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "your_grafana_service_account_token"
+      }
+    },
+    "membrane-cloud-mcp": {
+      "type": "remote",
+      "url": "https://api.getmembrane.com/mcp/integrate-anything"
+    },
+    "memory": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "metoro": {
+      "type": "local",
+      "command": "{{METORO_BINARY_PATH}}/metoro-mcp-server",
+      "args": [],
+      "environment": {
+        "METORO_AUTH_TOKEN": "your_metoro_auth_token",
+        "METORO_API_URL": "https://us-east.metoro.io",
+        "METORO_BINARY_PATH": "/path/to/metoro-mcp-server"
+      }
+    },
+    "microsoft-data-api-builder": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "{{DAB_CONFIG_PATH}}:/App/dab-config.json:ro",
+        "mcr.microsoft.com/azure-databases/data-api-builder:2.0.8",
+        "--mcp-stdio",
+        "--config",
+        "/App/dab-config.json"
+      ],
+      "environment": {
+        "DAB_CONFIG_PATH": "/absolute/path/to/dab-config.json"
+      }
+    },
+    "microsoft-learn": {
+      "type": "remote",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "mlflow-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mlflow[mcp]==3.14.0",
+        "mlflow",
+        "mcp",
+        "run"
+      ],
+      "environment": {
+        "MLFLOW_TRACKING_URI": "http://localhost:5000",
+        "MLFLOW_TRACKING_TOKEN": "your_mlflow_token"
+      }
+    },
+    "mongodb-mcp-server": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@1.13.0",
+        "--readOnly"
+      ],
+      "environment": {
+        "MDB_MCP_CONNECTION_STRING": "mongodb+srv://username:password@cluster.example.net/database",
+        "MDB_MCP_API_CLIENT_ID": "your_atlas_service_account_client_id",
+        "MDB_MCP_API_CLIENT_SECRET": "your_atlas_service_account_client_secret",
+        "MDB_MCP_READ_ONLY": "true"
+      }
+    },
+    "motherduck": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-motherduck",
+        "--db-path",
+        "md:",
+        "--motherduck-token",
+        "{{MOTHERDUCK_TOKEN}}"
+      ],
+      "environment": {
+        "DB_PATH": "/path/to/your/local.db",
+        "MOTHERDUCK_TOKEN": "your_motherduck_token_here"
+      }
+    },
+    "n8n-mcp": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "n8n-mcp@2.12.2"
+      ],
+      "environment": {
+        "MCP_MODE": "stdio",
+        "LOG_LEVEL": "error",
+        "DISABLE_CONSOLE_OUTPUT": "true"
+      }
+    },
+    "needle": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli",
+        "install",
+        "needle-mcp",
+        "--client",
+        "claude"
+      ],
+      "environment": {
+        "NEEDLE_API_KEY": "your_needle_api_key"
+      }
+    },
+    "neon": {
+      "type": "remote",
+      "url": "https://mcp.neon.tech/mcp?readonly=true",
+      "environment": {
+        "NEON_API_KEY": "your_neon_api_key"
+      }
+    },
+    "new-relic-ai-mcp": {
+      "type": "remote",
+      "url": "https://mcp.newrelic.com/mcp/",
+      "headers": {
+        "Api-Key": "{{NEW_RELIC_API_KEY}}"
+      },
+      "environment": {
+        "NEW_RELIC_API_KEY": "NRAK-your-user-api-key"
+      }
+    },
+    "nia": {
+      "type": "remote",
+      "url": "https://apigcp.trynia.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer {{NIA_API_KEY}}"
+      },
+      "environment": {
+        "NIA_API_KEY": "your_nia_api_key_here"
+      }
+    },
+    "nifi-mcp-server": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/cloudera/NiFi-MCP-Server.git@9af7ce2930814e974d9c8b26330f7b2cb7431324",
+        "run-server"
+      ],
+      "environment": {
+        "MCP_TRANSPORT": "stdio",
+        "NIFI_API_BASE": "https://nifi.example.com/nifi-2-dh/cdp-proxy/nifi-app/nifi-api",
+        "KNOX_TOKEN": "your_knox_bearer_token",
+        "NIFI_READONLY": "true",
+        "KNOX_VERIFY_SSL": "true"
+      }
+    },
+    "notion": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "environment": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer {{NOTION_API_KEY}}\", \"Notion-Version\": \"2022-06-28\"}",
+        "NOTION_API_KEY": "ntn_your_notion_integration_token"
+      }
+    },
+    "nteract": {
+      "type": "local",
+      "command": "runt",
+      "args": [
+        "mcp"
+      ],
+      "environment": {
+        "NTERACT_CHANNEL": "stable",
+        "RUNT_PATH": "/absolute/path/to/runt or C:\\path\\to\\runt.exe"
+      }
+    },
+    "oci-api-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oracle/mcp.git@e8d36d5375fd17872f884cacc395a622812b1b31#subdirectory=src/oci-api-mcp-server",
+        "oracle.oci-api-mcp-server"
+      ],
+      "environment": {
+        "OCI_CONFIG_PROFILE": "DEFAULT"
+      }
+    },
+    "oci-cloud-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oracle/mcp.git@e8d36d5375fd17872f884cacc395a622812b1b31#subdirectory=src/oci-cloud-mcp-server",
+        "oracle.oci-cloud-mcp-server"
+      ],
+      "environment": {
+        "OCI_CONFIG_PROFILE": "DEFAULT",
+        "OCI_REGION": "us-ashburn-1"
+      }
+    },
+    "oci-database-tools-mcp": {
+      "type": "remote",
+      "url": "{{OCI_DBTOOLS_MCP_URL}}",
+      "headers": {
+        "Authorization": "Bearer {{OCI_DBTOOLS_ACCESS_TOKEN}}"
+      },
+      "environment": {
+        "OCI_DBTOOLS_MCP_URL": "https://your-mcp-endpoint.example.oraclecloud.com/path/actions/invoke",
+        "OCI_DBTOOLS_ACCESS_TOKEN": "your_oauth_or_personal_access_token"
+      }
+    },
+    "okta-mcp-server": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/okta/okta-mcp-server.git@05121c937c92a5990ff563cfc493ce7693dad704",
+        "okta-mcp-server"
+      ],
+      "environment": {
+        "OKTA_ORG_URL": "https://your-org.okta.com",
+        "OKTA_CLIENT_ID": "your_native_app_client_id",
+        "OKTA_SCOPES": "okta.users.read okta.groups.read okta.apps.read okta.logs.read"
+      }
+    },
+    "openapi-mcp": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ivotoby/openapi-mcp-server@1.16.1"
+      ],
+      "environment": {
+        "API_BASE_URL": "https://api.example.com",
+        "OPENAPI_SPEC_PATH": "/absolute/path/to/reviewed-openapi.json",
+        "API_HEADERS": "Authorization:Bearer your-token",
+        "TOOLS_MODE": "dynamic"
+      }
+    },
+    "openmetadata-mcp": {
+      "type": "remote",
+      "url": "{{OPENMETADATA_URL}}/mcp",
+      "headers": {
+        "Authorization": "Bearer {{OPENMETADATA_TOKEN}}"
+      },
+      "environment": {
+        "OPENMETADATA_URL": "https://openmetadata.example.com",
+        "OPENMETADATA_TOKEN": "your_least_privilege_personal_access_token"
+      }
+    },
+    "openmetadata-us-all": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@us-all/openmetadata-mcp@1.16.10"
+      ],
+      "environment": {
+        "OPENMETADATA_HOST": "https://openmetadata.example.com",
+        "OPENMETADATA_TOKEN": "your_read_only_bot_jwt",
+        "OPENMETADATA_ALLOW_WRITE": "false"
+      }
+    },
+    "oracle-sqlcl-mcp": {
+      "type": "local",
+      "command": "{{SQLCL_PATH}}",
+      "args": [
+        "-R",
+        "4",
+        "-mcp"
+      ],
+      "environment": {
+        "TNS_ADMIN": "/path/to/network/admin",
+        "SQLCL_PATH": "/opt/sqlcl/bin/sql"
+      }
+    },
+    "oxylabs": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "oxylabs-mcp"
+      ],
+      "environment": {
+        "OXYLABS_USERNAME": "your_oxylabs_username",
+        "OXYLABS_PASSWORD": "your_oxylabs_password"
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.38"
+      ]
+    },
+    "postgres": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "{{POSTGRESQL_URL}}"
+      ],
+      "environment": {
+        "POSTGRESQL_URL": "postgresql://user:password@localhost:5432/mydb"
+      }
+    },
+    "postgres-mcp-pro": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "postgres-mcp==0.3.0",
+        "--access-mode=restricted"
+      ],
+      "environment": {
+        "DATABASE_URI": "postgresql://readonly_user:password@localhost:5432/database"
+      }
+    },
+    "postgrest": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-postgrest@0.0.11",
+        "--apiUrl",
+        "{{POSTGREST_API_URL}}",
+        "--apiKey",
+        "{{POSTGREST_API_KEY}}",
+        "--schema",
+        "{{POSTGREST_SCHEMA}}"
+      ],
+      "environment": {
+        "POSTGREST_API_URL": "https://your-project-ref.supabase.co/rest/v1",
+        "POSTGREST_API_KEY": "your_postgrest_api_key",
+        "POSTGREST_SCHEMA": "public"
+      }
+    },
+    "power-bi-modeling": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/powerbi-modeling-mcp@0.5.0-beta.10",
+        "--start",
+        "--readonly"
+      ]
+    },
+    "power-bi-remote": {
+      "type": "remote",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/powerbi"
+    },
+    "prefect-mcp-server": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "prefect-mcp==0.0.1b11",
+        "prefect-mcp-server"
+      ],
+      "environment": {
+        "PREFECT_API_URL": "https://api.prefect.cloud/api/accounts/ACCOUNT_ID/workspaces/WORKSPACE_ID",
+        "PREFECT_API_KEY": "your_prefect_api_key"
+      }
+    },
+    "puppeteer": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ]
+    },
+    "qdrant": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-qdrant"
+      ],
+      "environment": {
+        "QDRANT_URL": "https://xyz-example.eu-central.aws.cloud.qdrant.io:6333",
+        "QDRANT_API_KEY": "your_qdrant_api_key",
+        "COLLECTION_NAME": "your-collection-name",
+        "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    "qlik-mcp": {
+      "type": "remote",
+      "url": "https://{{QLIK_TENANT_HOST}}/api/ai/mcp",
+      "environment": {
+        "QLIK_TENANT_HOST": "your-tenant.us.qlikcloud.com"
+      }
+    },
+    "raygun": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@raygun.io/mcp-server-raygun"
+      ],
+      "environment": {
+        "RAYGUN_PAT_TOKEN": "your_raygun_pat_token"
+      }
+    },
+    "redis": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-redis",
+        "--url",
+        "{{REDIS_URL}}"
+      ],
+      "environment": {
+        "REDIS_URL": "redis://localhost:6379"
+      }
+    },
+    "redis-cloud-mcp": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-redis-cloud@1.0.0"
+      ],
+      "environment": {
+        "API_KEY": "{{REDIS_CLOUD_API_KEY}}",
+        "SECRET_KEY": "{{REDIS_CLOUD_SECRET_KEY}}",
+        "REDIS_CLOUD_API_KEY": "your_redis_cloud_api_key",
+        "REDIS_CLOUD_SECRET_KEY": "your_redis_cloud_api_secret"
+      }
+    },
+    "redis-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "redis-mcp-server==0.5.0",
+        "redis-mcp-server"
+      ],
+      "environment": {
+        "REDIS_HOST": "localhost",
+        "REDIS_PORT": "6379",
+        "REDIS_DB": "0",
+        "REDIS_USERNAME": "readonlyuser",
+        "REDIS_PWD": "{{REDIS_PASSWORD}}",
+        "REDIS_SSL": "false",
+        "REDIS_PASSWORD": "your_redis_password"
+      }
+    },
+    "riza": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "@riza-io/riza-mcp"
+      ],
+      "environment": {
+        "RIZA_API_KEY": "your_riza_api_key"
+      }
+    },
+    "s3-tables-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "awslabs.s3-tables-mcp-server==0.0.25"
+      ],
+      "environment": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "sagemaker-spark-troubleshooting-mcp": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws==1.6.2",
+        "https://sagemaker-unified-studio-mcp.{{AWS_REGION}}.api.aws/spark-troubleshooting/mcp",
+        "--service",
+        "sagemaker-unified-studio-mcp",
+        "--profile",
+        "{{AWS_PROFILE}}",
+        "--region",
+        "{{AWS_REGION}}",
+        "--read-timeout",
+        "180"
+      ],
+      "environment": {
+        "AWS_PROFILE": "smus-mcp-profile",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "sentry": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-sentry",
+        "--auth-token",
+        "{{SENTRY_AUTH_TOKEN}}"
+      ],
+      "environment": {
+        "SENTRY_AUTH_TOKEN": "your_sentry_auth_token_here"
+      }
+    },
+    "sequentialthinking": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "slack": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack"
+      ],
+      "environment": {
+        "SLACK_BOT_TOKEN": "xoxb-your-bot-token",
+        "SLACK_TEAM_ID": "T01234567",
+        "SLACK_CHANNEL_IDS": "C01234567,C76543210"
+      }
+    },
+    "smartsheet": {
+      "type": "local",
+      "command": "npm",
+      "args": [
+        "start"
+      ],
+      "environment": {
+        "SMARTSHEET_API_KEY": "your_smartsheet_api_token",
+        "SMARTSHEET_MCP_PATH": "/path/to/smar-mcp"
+      },
+      "cwd": "{{SMARTSHEET_MCP_PATH}}"
+    },
+    "snowflake-managed": {
+      "type": "remote",
+      "url": "https://{{SNOWFLAKE_ACCOUNT_URL}}/api/v2/databases/{{SNOWFLAKE_DATABASE}}/schemas/{{SNOWFLAKE_SCHEMA}}/mcp-servers/{{SNOWFLAKE_MCP_SERVER}}",
+      "environment": {
+        "SNOWFLAKE_ACCOUNT_URL": "organization-account.snowflakecomputing.com",
+        "SNOWFLAKE_DATABASE": "YOUR_DATABASE",
+        "SNOWFLAKE_SCHEMA": "YOUR_SCHEMA",
+        "SNOWFLAKE_MCP_SERVER": "YOUR_MCP_SERVER"
+      }
+    },
+    "spark-history": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mcp-apache-spark-history-server==1.0.0",
+        "spark-mcp"
+      ],
+      "environment": {
+        "SHS_MCP__TRANSPORT": "stdio",
+        "SHS_SERVERS__LOCAL__URL": "{{SPARK_HISTORY_URL}}",
+        "SHS_SERVERS__LOCAL__AUTH__USERNAME": "{{SPARK_HISTORY_USERNAME}}",
+        "SHS_SERVERS__LOCAL__AUTH__PASSWORD": "{{SPARK_HISTORY_PASSWORD}}",
+        "SHS_SERVERS__LOCAL__AUTH__TOKEN": "{{SPARK_HISTORY_TOKEN}}",
+        "SPARK_HISTORY_URL": "http://localhost:18080",
+        "SPARK_HISTORY_USERNAME": "your_username",
+        "SPARK_HISTORY_PASSWORD": "your_password",
+        "SPARK_HISTORY_TOKEN": "your_bearer_token"
+      }
+    },
+    "splunk-mcp-server": {
+      "type": "remote",
+      "url": "{{SPLUNK_MCP_URL}}",
+      "headers": {
+        "Authorization": "Bearer {{SPLUNK_MCP_TOKEN}}"
+      },
+      "environment": {
+        "SPLUNK_MCP_URL": "https://splunk.example.com:8089/services/mcp",
+        "SPLUNK_MCP_TOKEN": "your_encrypted_mcp_token"
+      }
+    },
+    "sqlite": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "{{DB_PATH}}"
+      ],
+      "environment": {
+        "DB_PATH": "/path/to/database.db"
+      }
+    },
+    "stripe": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stripe/mcp",
+        "--tools=all",
+        "--api-key={{STRIPE_SECRET_KEY}}"
+      ],
+      "environment": {
+        "STRIPE_SECRET_KEY": "sk_test_your_stripe_secret_key"
+      }
+    },
+    "supabase": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@0.5.5",
+        "--access-token",
+        "{{SUPABASE_ACCESS_TOKEN}}"
+      ],
+      "environment": {
+        "SUPABASE_ACCESS_TOKEN": "sbp_your_supabase_pat"
+      }
+    },
+    "tableau-mcp": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@tableau/mcp-server@2.18.0"
+      ],
+      "environment": {
+        "SERVER": "{{TABLEAU_SERVER}}",
+        "SITE_NAME": "{{TABLEAU_SITE_NAME}}",
+        "PAT_NAME": "{{TABLEAU_PAT_NAME}}",
+        "PAT_VALUE": "{{TABLEAU_PAT_VALUE}}",
+        "TABLEAU_SERVER": "https://my-tableau-server.com",
+        "TABLEAU_SITE_NAME": "my_site",
+        "TABLEAU_PAT_NAME": "my_pat",
+        "TABLEAU_PAT_VALUE": "your_pat_secret"
+      }
+    },
+    "tavily": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tavily-mcp@0.2.3"
+      ],
+      "environment": {
+        "TAVILY_API_KEY": "your-tavily-apikey-here"
+      }
+    },
+    "time": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "mcp-server-time"
+      ]
+    },
+    "transform-mcp": {
+      "type": "remote",
+      "url": "https://mcp.transform.unstructured.io"
+    },
+    "unity-catalog-functions": {
+      "type": "remote",
+      "url": "https://{{DATABRICKS_WORKSPACE_HOST}}/api/2.0/mcp/functions/{{DATABRICKS_CATALOG}}/{{DATABRICKS_SCHEMA}}",
+      "headers": {
+        "Authorization": "Bearer {{DATABRICKS_TOKEN}}"
+      },
+      "environment": {
+        "DATABRICKS_WORKSPACE_HOST": "dbc-xxxxxxxx-xxxx.cloud.databricks.com",
+        "DATABRICKS_CATALOG": "main",
+        "DATABRICKS_SCHEMA": "tools",
+        "DATABRICKS_TOKEN": "your_databricks_pat"
+      }
+    },
+    "vault-mcp": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "VAULT_ADDR",
+        "-e",
+        "VAULT_TOKEN",
+        "-e",
+        "VAULT_NAMESPACE",
+        "hashicorp/vault-mcp-server@sha256:e4e8df2fb7d27f12c5cb8d1c5b37663a9569ad5ce0047fa0281c56a1769222aa"
+      ],
+      "environment": {
+        "VAULT_ADDR": "https://vault.example.com:8200",
+        "VAULT_TOKEN": "your_least_privilege_vault_token",
+        "VAULT_NAMESPACE": "your_namespace"
+      }
+    },
+    "vault-radar-mcp": {
+      "type": "local",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "HCP_PROJECT_ID",
+        "-e",
+        "HCP_CLIENT_ID",
+        "-e",
+        "HCP_CLIENT_SECRET",
+        "hashicorp/vault-radar-mcp-server@sha256:7ca74c677531ee70a6eefc32526def46701518576e7f036466d9a46d3141aac0"
+      ],
+      "environment": {
+        "HCP_PROJECT_ID": "your_hcp_project_id",
+        "HCP_CLIENT_ID": "your_hcp_client_id",
+        "HCP_CLIENT_SECRET": "your_hcp_client_secret"
+      }
+    },
+    "verodat": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli",
+        "install",
+        "@Verodat/verodat-mcp-server",
+        "--client",
+        "claude"
+      ],
+      "environment": {
+        "VERODAT_AI_API_KEY": "your_verodat_ai_api_key",
+        "VERODAT_API_BASE_URL": "https://verodat.io/api/v3",
+        "VERODAT_PATH": "/path/to/verodat-mcp-server"
+      }
+    },
+    "watsonx": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "{{WXFLOWS_PATH}}/build/index.js"
+      ],
+      "environment": {
+        "WXFLOWS_APIKEY": "your_wxflows_api_key",
+        "WXFLOWS_ENDPOINT": "your_wxflows_endpoint",
+        "WXFLOWS_PATH": "/path/to/wxflows/examples/mcp/javascript"
+      }
+    },
+    "youtube": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anaisbetts/mcp-installer",
+        "@anaisbetts/mcp-youtube"
+      ],
+      "environment": {
+        "PREREQUISITES": "Install yt-dlp via Homebrew or WinGet first"
+      }
+    }
+  }
+}
