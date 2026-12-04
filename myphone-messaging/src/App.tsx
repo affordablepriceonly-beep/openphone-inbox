@@ -53,8 +53,11 @@ function loadSavedSelection(): KeySelection | null {
   const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
   try {
     const customKeys: Record<string, string> = JSON.parse(stored);
-    if (customKeys[saved]) {
-      return { type: 'custom', key: customKeys[saved] };
+    const match = Object.entries(customKeys).find(
+      ([, k]) => `custom-${k.slice(-8)}` === saved,
+    );
+    if (match) {
+      return { type: 'custom', key: match[1] };
     }
   } catch {
     // ignore corrupt storage
@@ -70,7 +73,6 @@ function saveSelection(selection: KeySelection | null) {
   if (selection.type === 'env') {
     localStorage.setItem(SELECTED_KEY_STORAGE_KEY, selection.id);
   } else if (selection.type === 'custom') {
-    // Custom keys don't have a stable env var id; store under their key value hash
     localStorage.setItem(SELECTED_KEY_STORAGE_KEY, `custom-${selection.key.slice(-8)}`);
   }
 }
@@ -303,11 +305,12 @@ function MessagingApp({
     setSignOutError(null);
     try {
       await api.signout();
-      onSignOut();
     } catch (error) {
-      setSignOutError(error instanceof Error ? error.message : 'Could not sign out.');
+      setSignOutError(error instanceof Error ? error.message : 'Could not notify server.');
     } finally {
       setSigningOut(false);
+      // Always clear local state — sign out is local key selection
+      onSignOut();
     }
   };
 
@@ -341,12 +344,6 @@ function MessagingApp({
     setMobileDetail(true);
     void refetchConversations();
   };
-
-  const keyLabel = keySelection?.type === 'env'
-    ? keySelection.id.replace('key-', 'Key ')
-    : keySelection?.type === 'custom'
-      ? `Custom ·…${keySelection.key.slice(-4)}`
-      : 'No key';
 
   return (
     <div className="messaging-app-shell">
@@ -387,6 +384,19 @@ function MessagingApp({
                 {k.label} (configured)
               </option>
             ))}
+            {(() => {
+              try {
+                const stored = localStorage.getItem(CUSTOM_KEYS_STORAGE_KEY) || '{}';
+                const customKeys: Record<string, string> = JSON.parse(stored);
+                return Object.entries(customKeys).map(([id, key]) => (
+                  <option key={id} value={`custom-${key.slice(-8)}`}>
+                    {id} ·…{key.slice(-4)}
+                  </option>
+                ));
+              } catch {
+                return [];
+              }
+            })()}
           </select>
           {keySelection && (
             <span className="key-selector__active-badge">

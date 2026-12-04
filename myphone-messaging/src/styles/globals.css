@@ -419,3 +419,11 @@ a:hover {
 .connection-state__signout:hover {
   background: var(--primary-hover);
 }
+
+.key-manager__security {
+  margin: 10px 0 0 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+}

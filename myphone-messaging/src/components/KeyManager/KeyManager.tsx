@@ -72,7 +72,7 @@ export function KeyManager({
     }
     if (customKeys[id]) {
       setSelectedId(id);
-      localStorage.setItem('quo-selected-key', id);
+      localStorage.setItem('quo-selected-key', `custom-${customKeys[id].slice(-8)}`);
       onChange({ type: 'custom', key: customKeys[id] });
     }
   };
@@ -177,6 +177,10 @@ export function KeyManager({
           Using: {selectedId} · Change anytime from the dropdown above.
         </p>
       )}
+      <p className="key-manager__security">
+        Custom keys are saved in your browser (localStorage). Configured keys (Key 1–3) are stored
+        server-side as secrets.
+      </p>
     </div>
   );
 }
